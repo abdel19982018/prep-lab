@@ -51,6 +51,13 @@ section{animation:fade .45s var(--ease)}
 .ctl label{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin-bottom:4px}
 .ctl label b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--acc)}
+.rrow{display:flex;gap:10px;align-items:center}.rcol{flex:1;min-width:0}
+.zone{height:4px;border-radius:2px;margin:2px 2px 0;opacity:.75}
+.num{display:flex;align-items:center;gap:4px;flex:none;font-size:13px;color:var(--mute)}.num>span{width:22px}
+.num input{width:70px;font:500 16px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:5px 7px;text-align:right}
+.num input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.ctl.hasnum label b{display:none}.ctl.hasnum.keepb label b{display:inline}
+.zkey{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:-4px 0 14px}.zkey i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .tog{display:flex;gap:8px;flex-wrap:wrap}
 .tog button{border:1px solid var(--rule);background:var(--paper);color:var(--ink2);border-radius:8px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer}
 .tog2{display:flex;gap:8px;flex-wrap:wrap}.tog2 button{border:1px solid var(--rule);background:var(--paper);color:var(--ink2);border-radius:8px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer}.tog2 button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -524,6 +531,7 @@ function buildCtl(box,spec,st,draw){
   :`<div class="ctl"><label>${c.l}</label><div class="tog2" data-k="${c.k}">${c.o.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
  spec.forEach(c=>{if(c.t==='r'){const el=$(c.id);el.value=st[c.k];el.oninput=()=>{st[c.k]=+el.value;draw()}}
   else box.querySelectorAll(`.tog2[data-k="${c.k}"] button`).forEach(b=>b.onclick=()=>{st[c.k]=+b.dataset.v;draw()})});
+ if(window._enhReady)enhanceAll();
 }
 function syncCtl(box,spec,st){spec.forEach(c=>{if(c.t==='r'){$(c.id).value=st[c.k];$(c.id+'v').textContent=c.f(st[c.k])}else box.querySelectorAll(`.tog2[data-k="${c.k}"] button`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st[c.k]))})}
 const G=(ok,lbl,why,g)=>[g!=null?g:(ok?4:1),lbl,why];
@@ -878,6 +886,36 @@ function show(name){TABS.forEach(t=>$(t).hidden=t!==name);document.querySelector
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('heroSvg').innerHTML=class1Svg({...IDEAL1,d:1.8},{bare:true}).replace(/<text[^>]*>[^<]*<\/text>/g,'')+`<text class="lbl2" x="3.2" y="-1.2">Class I, sectioned</text><path class="dim" d="M3.1 -1.05 Q1.6 -.6 .8 .6"/>`;
 syncIdeal();draw1();draw2();setCr('fmc');drawB();logForm();renderTracker();
+/* ---------- typed measurements + grade zones on every slider ---------- */
+function rangeCtx(id){
+ const hand={w1:[st1,'w',RUB1,IDEAL1,v=>v*T1.ICD,x=>x/T1.ICD,'mm'],d1:[st1,'d',RUB1,IDEAL1],a1:[st1,'a',RUB1,IDEAL1],
+  d2:[st2,'d',RUB2,IDEAL2],i2:[st2,'iw',RUB2,IDEAL2],g2:[st2,'g',RUB2,IDEAL2],c2r:[st2,'c',RUB2,IDEAL2]};
+ if(hand[id]){const[st,key,rub,ideal,toIn,fromIn,unit]=hand[id];return{st,key,rub,ideal:()=>ideal,toIn,fromIn,unit}}
+ for(const[spec,st,rub,ideal]of[[SPEC_F,stF,RUBF,()=>IDEALF],[SPEC_V,stV,RUBV,()=>IDEALV],[SPEC_B,stB,[...RUBB,RUBBX],()=>({...IDEALB,arch:stB.arch,ha:ARCH[stB.arch].ha,hp:ARCH[stB.arch].hp})]]){
+  const c=spec.find(c=>c.t==='r'&&c.id===id);if(c)return{st,key:c.k,rub,ideal,unit:(c.f(c.min).match(/mm|°/)||[''])[0]}}
+ return null}
+const zcol=g=>g>=4?'var(--ok)':g<=1?'var(--bad)':'var(--warn)';
+function zoneBg(el,cx){const lo=+el.min,hi=+el.max,N=80,base=cx.ideal();let stops=[],prev=null;
+ for(let i=0;i<=N;i++){const v=lo+(hi-lo)*i/N,p={...base,[cx.key]:v};let g=4;try{g=Math.min(...cx.rub.map(r=>r[1](p)[0]))}catch(e){}const c=zcol(g),pc=(i/N*100).toFixed(1)+'%';
+  if(c!==prev){if(prev)stops.push(prev+' '+pc);stops.push(c+' '+pc);prev=c}}
+ stops.push(prev+' 100%');return `linear-gradient(90deg,${stops.join(',')})`}
+const fmtN=v=>String(Math.round(v*100)/100);
+function enhanceAll(){document.querySelectorAll('.ctl input[type=range]').forEach(el=>{const box=el.closest('.ctl').parentElement;if(box&&!box.querySelector(':scope>.zkey')&&!box.closest('#spot')){const k=document.createElement('div');k.className='zkey';k.innerHTML='<span><i style="background:var(--ok)"></i>Ideal</span><span><i style="background:var(--warn)"></i>Acceptable</span><span><i style="background:var(--bad)"></i>Fault</span>';box.prepend(k)}});
+ document.querySelectorAll('.ctl input[type=range]').forEach(el=>{
+ const cx=rangeCtx(el.id);if(!cx)return;const ctl=el.closest('.ctl');
+ if(!ctl.querySelector('.rrow')){const unit=cx.unit||((ctl.querySelector('label b')||{}).textContent||'').match(/mm|°/)?.[0]||'';
+  const row=document.createElement('div');row.className='rrow';row.innerHTML=`<div class="rcol"></div><label class="num"><input type="number" inputmode="decimal" step="any" aria-label="${(ctl.querySelector('label')?.firstChild?.textContent||'Value').trim()}, type a value"><span>${unit}</span></label>`;
+  el.replaceWith(row);row.querySelector('.rcol').append(el);const z=document.createElement('div');z.className='zone';row.querySelector('.rcol').append(z);
+  ctl.classList.add('hasnum');if(el.id==='w1')ctl.classList.add('keepb');
+  const n=row.querySelector('.num input'),toIn=cx.toIn||(v=>v),fromIn=cx.fromIn||(x=>x);
+  const commit=()=>{const x=parseFloat(String(n.value).replace(',','.'));if(isNaN(x)){n.value=fmtN(toIn(cx.st[cx.key]));return}
+   const v=Math.min(+el.max,Math.max(+el.min,fromIn(x)));el.value=v;el.dispatchEvent(new Event('input'));n.value=fmtN(toIn(+el.value))};
+  n.onchange=commit;n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit();n.blur()}};
+  el.addEventListener('input',()=>{if(document.activeElement!==n)n.value=fmtN(toIn(+el.value))});
+  el._num=n;el._cx=cx}
+ const cx2=el._cx,z=el.closest('.rcol').querySelector('.zone'),key=JSON.stringify(cx2.ideal());if(z._k!==key){z.style.background=zoneBg(el,cx2);z._k=key}
+ if(document.activeElement!==el._num)el._num.value=fmtN((cx2.toIn||(v=>v))(cx2.st[cx2.key]))})}
+window._enhReady=true;enhanceAll();setInterval(enhanceAll,400);
 const h=location.hash.slice(1);if(TABS.includes(h))show(h);
 </script>
 <script data-goatcounter="https://abdell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
