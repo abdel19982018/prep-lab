@@ -117,6 +117,23 @@ th{font-weight:500;color:var(--mute)}
 .bdim{stroke:var(--mute);stroke-width:.12;fill:none}.bdimt{font:italic 2px Newsreader,Georgia,serif;fill:var(--ink2)}.blbl{font:italic 1.7px Newsreader,Georgia,serif;fill:var(--mute)}
 .bflag{fill:none;stroke:var(--bad);stroke-width:.25;stroke-dasharray:.6 .4}
 .void{fill:var(--plate);stroke:var(--ink);stroke-width:.08}
+.hl{stroke:var(--ink);stroke-width:.03;opacity:.16}.hl2{stroke:var(--ink);stroke-width:.09;opacity:.12}
+.f0{stop-color:var(--plate);stop-opacity:0}.f1{stop-color:var(--plate);stop-opacity:1}
+.hatch{fill:url(#hatchP);stroke:none}
+.enamel{fill:var(--enamel);stroke:var(--ink);stroke-width:.045;stroke-linejoin:round}
+.dentin{fill:var(--dentin);stroke:var(--ink);stroke-width:.02;stroke-opacity:.45}
+.pulp{fill:var(--pulp);stroke:var(--ink);stroke-width:.025;stroke-opacity:.6}
+.cutl{fill:none;stroke:var(--acc);stroke-width:.065;stroke-linejoin:round;stroke-linecap:round}
+.prep{fill:var(--dentin);stroke:var(--acc);stroke-width:.065;stroke-linejoin:round}
+.ging{fill:light-dark(#e9b8b0,#5e3c38);stroke:var(--ink);stroke-width:.03;stroke-opacity:.4;opacity:.9}
+.adj{fill:var(--enamel);stroke:var(--ink);stroke-width:.04;opacity:.55}
+.cast{fill:light-dark(#dcd6c9,#36332d);stroke:var(--ink);stroke-width:.14;stroke-opacity:.7}
+.casth{fill:url(#hatchB)}
+.rbase{fill:light-dark(#b98d82,#6b4b43);stroke:var(--ink);stroke-width:.12;stroke-opacity:.7}
+.wax{fill:light-dark(#efa7a4,#8a4c4a);stroke:var(--ink);stroke-width:.14;stroke-linejoin:round;stroke-opacity:.75}
+.crest{stroke:var(--ink);stroke-width:.18;stroke-dasharray:.9 .7;fill:none;opacity:.55}
+.palate{fill:light-dark(#eadfd4,#2f2b27)}
+.pad{fill:light-dark(#d9b7ae,#5a423c);stroke:var(--ink);stroke-width:.12;stroke-opacity:.6}
 footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);font-size:13px;margin-top:40px}
 footer a{color:var(--ink2)}
 .about p,.about li{color:var(--ink2);max-width:720px}
@@ -125,6 +142,7 @@ footer a{color:var(--ink2)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatchP" width=".42" height=".42" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2=".42" class="hl"/></pattern><pattern id="hatchB" width="1.1" height="1.1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.1" class="hl2"/></pattern><linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="f0"/><stop offset=".75" class="f1"/></linearGradient></defs></svg>
 <div class="wrap">
 <header>
  <a class="brand" href="#"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16 Q14 6 24 8 Q29 12 32 9 Q35 12 40 8 Q50 6 52 16 Q56 30 50 38 L46 58 Q44 62 41 58 L36 42 Q32 38 28 42 L23 58 Q20 62 18 58 L14 38 Q8 30 12 16Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26 14 L26 24 Q32 27 38 24 L38 14" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>Prep Lab</a>
@@ -141,7 +159,7 @@ footer a{color:var(--ink2)}
 
 <div class="hero">
  <h1>Preclinical preps, <em>graded as you go.</em></h1>
- <div><p class="lede">Move the sliders and watch the prep change. Cavities are graded live against the department's own rubric, crowns and occlusion blocks against standard textbook values, so you see exactly what turns a good prep into a fault.</p>
+ <div><p class="lede">Move the sliders and watch the prep change. Cavities and occlusion blocks are graded live against BUE's own sheets, crowns against standard textbook values, so you see exactly what turns a good prep into a fault.</p>
  <p class="by">By Abdelrahman Khaled · Faculty of Dentistry, BUE</p></div>
 </div>
 
@@ -149,7 +167,7 @@ footer a{color:var(--ink2)}
  <h2>Class I for composite</h2>
  <p class="note">Buccolingual cross-section through the central fossa of a lower first molar. Schematic, drawn to scale in millimetres.</p>
  <div class="lab">
-  <div class="plate"><svg id="svg1" viewBox="-6.2 -1.6 12.4 11.6" role="img" aria-label="Class I cavity cross-section"></svg><p class="cap" id="cap1"></p></div>
+  <div class="plate"><svg id="svg1" viewBox="-6.2 -1.6 12.4 15.4" role="img" aria-label="Class I cavity cross-section"></svg><p class="cap" id="cap1"></p></div>
   <div>
    <div class="ctl"><label for="w1">Width <b id="w1v"></b></label><input id="w1" type="range" min="0.14" max="0.42" step="0.01" value="0.25"></div>
    <div class="ctl"><label for="d1">Pulpal depth <b id="d1v"></b></label><input id="d1" type="range" min="0.6" max="3" step="0.05" value="1.75"></div>
@@ -166,7 +184,7 @@ footer a{color:var(--ink2)}
  <h2>Class II (OM) for composite</h2>
  <p class="note">Mesiodistal cross-section through the central groove of a lower first molar, with the second premolar mesial to it. Schematic, drawn to scale in millimetres.</p>
  <div class="lab">
-  <div class="plate"><svg id="svg2" viewBox="-6.4 -1.6 15.2 11.2" role="img" aria-label="Class II cavity cross-section"></svg><p class="cap" id="cap2"></p></div>
+  <div class="plate"><svg id="svg2" viewBox="-6.4 -1.6 15.2 15.2" role="img" aria-label="Class II cavity cross-section"></svg><p class="cap" id="cap2"></p></div>
   <div>
    <div class="ctl"><label for="d2">Pulpal depth <b id="d2v"></b></label><input id="d2" type="range" min="0.6" max="3" step="0.05" value="1.75"></div>
    <div class="ctl"><label for="g2">Gingival floor width <b id="g2v"></b></label><input id="g2" type="range" min="0.3" max="2.6" step="0.05" value="1"></div>
@@ -184,16 +202,16 @@ footer a{color:var(--ink2)}
  <div class="seg" id="crSeg"><button data-c="fmc" aria-pressed="true">Full metal crown</button><button data-c="ven" aria-pressed="false">Veneered (metal-ceramic) prep</button></div>
  <p class="note" id="crNote"></p>
  <div class="lab">
-  <div class="plate"><svg id="svgCr" viewBox="-6.6 -1.4 13.2 11.6" role="img" aria-label="Crown preparation cross-section"></svg><p class="cap" id="capCr"></p></div>
+  <div class="plate"><svg id="svgCr" viewBox="-6.6 -1.4 13.2 15.2" role="img" aria-label="Crown preparation cross-section"></svg><p class="cap" id="capCr"></p></div>
   <div><div id="crCtl"></div><table id="gCr"></table><p><button class="reset" id="crReset">Reset to the ideal prep</button></p></div>
  </div>
 </section>
 
 <section id="block" hidden>
  <h2>Occlusion block</h2>
- <p class="note">Upper occlusion block on its record base. Left: side view, anterior to the right. Right: cross-section through the rim. Schematic, in millimetres. The app treats values within about 1 mm as proper; your TA may be stricter.</p>
+ <p class="note">Graded on the BUE practical exam sheet: 10 points, 3 marks each. Top: side view, anterior to the left. Bottom: occlusal view. Schematic, in millimetres. Upper numbers are BUE's; lower heights (18 and 16 mm) are textbook. The app treats values within about 1 mm as proper; your TA may be stricter.</p>
  <div class="lab">
-  <div class="plate"><div class="two"><svg id="svgB1" viewBox="0 -1 66 44" role="img" aria-label="Occlusion block side view"></svg><svg id="svgB2" viewBox="-12 -5.5 24 42" role="img" aria-label="Occlusion block cross-section"></svg></div><p class="cap" id="capB"></p></div>
+  <div class="plate"><svg id="svgB1" viewBox="-9 -1 66 44" role="img" aria-label="Occlusion block, side view"></svg><svg id="svgB2" viewBox="-28 -31 56 52" role="img" aria-label="Occlusion block, occlusal view" style="max-width:340px;margin:6px auto 0"></svg><p class="cap" id="capB"></p></div>
   <div><div id="bCtl"></div><table id="gB"></table><p><button class="reset" id="bReset">Reset to the ideal block</button></p></div>
  </div>
 </section>
@@ -203,7 +221,7 @@ footer a{color:var(--ink2)}
  <h2>Spot the error</h2>
  <p class="note">Each prep has exactly one fault. Name it. Ten preps per round, mixing cavities and crown preps.</p>
  <div class="qmeta"><span id="sProg"></span><span>Score <b id="sScore">0</b></span><span>Best <b id="sBest">0</b></span></div>
- <div class="plate" style="margin-top:14px"><svg id="svgS" viewBox="-6.2 -1.6 12.4 11.6" role="img" aria-label="Prep with one error"></svg><p class="cap" id="capS"></p></div>
+ <div class="plate" style="margin-top:14px"><svg id="svgS" viewBox="-6.2 -1.6 12.4 15.4" role="img" aria-label="Prep with one error"></svg><p class="cap" id="capS"></p></div>
  <div class="opts" id="sOpts"></div>
  <p class="explain" id="sExp"></p>
  <button class="btn" id="sNext" hidden>Next prep</button>
@@ -236,12 +254,12 @@ footer a{color:var(--ink2)}
  <p>I built it as a second-year dental student, because preclinical preps were where I wanted more practice and more feedback than a lab session gives. The tracker grew out of that: log each prep with the lab manual's own mark sheet, and it shows which mistakes you keep repeating.</p>
  <h3>Sources</h3>
  <p>Criteria and mark sheets follow the Conservative Dentistry Pre-clinical I lab manual (Restorative Dentistry Department, Faculty of Dentistry, BUE, 2026–2027): the guidelines for Class I and Class II cavity preparation for composite. Where the manual doesn't grade a value, Prep Lab says so instead of guessing. Drawings are schematic. Always follow your TA and your own lab manual.</p>
- <p>The tracker's crown (full metal crown, veneered prep) and occlusion block sheets are not from a BUE document. They are pieced together from standard fixed and removable prosthodontic teaching values (for example 1.5 mm functional and 1 mm non-functional cusp clearance, a 0.5 mm chamfer, about 6° taper, 22 mm and 18 mm rim heights), plus the block dimensions I was taught. Check them against your own TA's sheet.</p>
+ <p>The occlusion block sheet is BUE's own Year 2 practical exam sheet (10 points, 3 marks each). The crown sheets (full metal crown, veneered prep) are not from a BUE document: they are pieced together from standard fixed prosthodontic teaching values, for example 1.5 mm functional and 1 mm non-functional cusp clearance, a 0.5 mm chamfer and about 6° taper. Check them against your own TA's sheet.</p>
  <h3>Also by me</h3>
  <p><a href="https://abdel19982018.github.io/dental-comparison-assignment/">Molar Atlas</a>: the permanent molars in 3D, with occlusion and a timed spotter.</p>
 </section>
 
-<footer>Prep Lab · Abdelrahman Khaled · Operative criteria from the BUE Conservative Dentistry lab manual, 2026–2027; crown and block criteria from general sources. Schematic drawings for revision, not a substitute for your TA's assessment.</footer>
+<footer>Prep Lab · Abdelrahman Khaled · Operative criteria from the BUE Conservative Dentistry lab manual and the occlusion block from the BUE practical exam sheet, 2026–2027; crown criteria from general sources. Schematic drawings for revision, not a substitute for your TA's assessment.</footer>
 </div>
 
 <script>
@@ -266,12 +284,23 @@ function roundPath(pts,radii){let d=`M${pts[0][0].toFixed(3)} ${pts[0][1].toFixe
   d+=` L${a[0].toFixed(3)} ${a[1].toFixed(3)} Q${c[0].toFixed(3)} ${c[1].toFixed(3)} ${b[0].toFixed(3)} ${b[1].toFixed(3)}`}
  const L=pts[pts.length-1];return d+` L${L[0].toFixed(3)} ${L[1].toFixed(3)}`}
 
+
+function densify(P,k=5){const out=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];
+ for(let j=0;j<k;j++){const t=j/k,t2=t*t,t3=t2*t;out.push([0,1].map(a=>+(.5*((2*p1[a])+(-p0[a]+p2[a])*t+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*t2+(-p0[a]+3*p1[a]-3*p2[a]+p3[a])*t3)).toFixed(3)))}}
+ out.push(P[P.length-1]);return out}
+function toothBase(T){const d=smooth(T.dentin);return `<path class="enamel" d="${smooth(T.full)}"/><path class="dentin" d="${d}"/><path class="hatch" d="${d}"/><path class="pulp" d="${smooth(T.pulp)}"/>`}
+const FADE=(y0,y1)=>`<rect x="-30" y="${y0}" width="70" height="${y1-y0}" fill="url(#fadeDown)"/>`;
+const ROOT1=[[-4.15,9.4],[-3.5,12.3],[-2.4,15.6],[-1.0,18.6],[0,19.2],[1.0,18.6],[2.4,15.6],[3.5,12.3],[4.15,9.4]];
+const PULP1=[[-2.05,5.9],[-1.5,6.6],[0,6.85],[1.5,6.55],[2.0,5.8],[2.25,7.5],[1.7,8.3],[.65,9.1],[.38,13.5],[.16,18.3],[-.16,18.3],[-.38,13.5],[-.65,9.1],[-1.7,8.3],[-2.3,7.5]];
+
 /* ---------- Class I: buccolingual section of a lower 6 ---------- */
 const T1={outer:[[-4.5,9.6],[-4.5,7.4],[-5.2,4.6],[-4.7,1.7],[-2.9,0],[-1.45,1],[0,2],[1.45,.85],[2.9,-.3],[4.6,1.4],[5.2,4.3],[4.5,7.4],[4.5,9.6]],
  surf:[[-2.9,0],[0,2],[2.9,-.3]],
  dej:[[-4.05,9.6],[-4.1,7],[-4.4,4.4],[-3.9,2.2],[-2.85,1.7],[-1.4,2.7],[0,3.4],[1.4,2.65],[2.85,1.45],[4.0,2.3],[4.4,4.3],[4.05,7],[4.05,9.6]],
- pulp:[[-2.3,5.7],[-1.6,6.6],[0,6.8],[1.6,6.5],[2.3,5.6],[2.8,7.4],[2.3,9.5],[-2.3,9.5],[-2.8,7.4]],
  ICD:5.8};
+T1.full=[[-4.3,7.6],[-4.95,5.4],[-5.15,4.0],[-4.7,1.7],[-2.9,0],[-1.45,1],[0,2],[1.45,.85],[2.9,-.3],[4.6,1.4],[5.1,3.9],[4.9,5.4],[4.3,7.6],...ROOT1.slice().reverse()];
+T1.dentin=[[-4.3,7.6],[-4.12,7.0],[-4.45,4.4],[-3.9,2.2],[-2.85,1.7],[-1.4,2.7],[0,3.4],[1.4,2.65],[2.85,1.45],[4.0,2.3],[4.45,4.3],[4.12,7.0],[4.3,7.6],...ROOT1.slice().reverse()];
+T1.pulp=PULP1;
 const IDEAL1={w:.25,d:1.75,a:5,round1:1,bevel1:0};
 const st1={...IDEAL1};
 function class1Svg(p,opt={}){
@@ -285,12 +314,12 @@ function class1Svg(p,opt={}){
  const top=T1.surf.filter(q=>q[0]>first[0]&&q[0]<last[0]).reverse();
  const wl=roundPath(wall,rad);let cut=wl;top.forEach(q=>cut+=` L${q[0]} ${q[1]}`);cut+='Z';
  const dimX=Math.max(fl,xl)+0.9;
- let g=`<path class="enamel" d="${smooth(T1.outer,false)} Z"/><path class="dentin" d="${smooth(T1.dej,false)} Z"/><path class="dej" d="${smooth(T1.dej.slice(1,-1),false)}"/><path class="pulp" d="${smooth(T1.pulp)}"/><path class="cut" d="${cut}"/><path class="cutl" d="${wl}"/>`;
+ let g=`${toothBase(T1)}<path class="cut" d="${cut}"/><path class="cutl" d="${wl}"/>${FADE(10.4,16)}`;
  if(!opt.bare){
   g+=`<path class="dim" d="M${xl+.12} ${ym} H${dimX+.15} M${fl+.12} ${yf} H${dimX+.15} M${dimX} ${ym} V${yf}"/><text class="dimt" x="${dimX+.18}" y="${(ym+yf)/2+.12}">${f2(p.d)} mm</text>
   <path class="dim" d="M${xb} -0.9 V${yb-.15} M${xl} -0.9 V${yl-.15} M${xb} -0.75 H${xl}"/><text class="dimt" x="0" y="-1.0" text-anchor="middle">${f2(W)} mm</text>`;
  }
- g+=`<text class="lbl" x="-5.9" y="4.6">B</text><text class="lbl" x="5.6" y="4.6">L</text><text class="lbl2" x="-3.3" y="6.2" text-anchor="end">enamel</text><text class="lbl2" x="0" y="5.95" text-anchor="middle">dentin</text><text class="lbl2" x="0" y="8.1" text-anchor="middle">pulp</text>`;
+ g+=`<text class="lbl" x="-5.9" y="4.6">B</text><text class="lbl" x="5.6" y="4.6">L</text><text class="lbl2" x="-3.3" y="6.2" text-anchor="end">enamel</text><text class="lbl2" x="0" y="5.95" text-anchor="middle">dentin</text><text class="lbl2" x="0" y="7.95" text-anchor="middle">pulp</text>`;
  return g}
 const RUB1=[
  ['Width',p=>{const f=p.w,txt=`${Math.round(f*100)/100} of the intercuspal distance`;
@@ -325,8 +354,11 @@ const T2={outer:[[-4.7,9.4],[-4.75,7.4],[-5.45,5.4],[-5.55,3.2],[-5.35,1.3],[-4.
  occ:[[-4.6,.55],[-3.2,.9],[-1.6,1.8],[0,1.65],[1.6,1.75],[3.2,.85],[4.6,.5]],
  mes:[[4.6,.5],[5.3,1.4],[5.55,2.8],[5.45,4.0],[5.1,5.7],[4.8,7.4]],
  dej:[[-4.25,9.4],[-4.3,7.0],[-4.9,5.2],[-5.0,3.3],[-4.7,2.1],[-3.2,2.4],[-1.6,3.2],[0,3.1],[1.6,3.15],[3.2,2.3],[4.5,2.0],[5.0,3.4],[4.75,5.5],[4.3,7.0],[4.25,9.4]],
- pulp:[[-2.4,5.5],[-1.5,6.3],[0,6.5],[1.5,6.2],[2.4,5.4],[2.9,7.3],[2.4,9.3],[-2.4,9.3],[-2.9,7.3]],
  contactY:2.8,contactLow:4.0};
+T2.roots=[[-4.72,8.2],[-4.5,10],[-4.0,13.5],[-3.25,16.5],[-2.65,18.6],[-2.05,16.6],[-1.55,13.2],[-1.0,10.9],[0,10.35],[1.0,10.9],[1.5,13.2],[2.15,16.8],[2.85,18.8],[3.55,16.6],[4.3,13.5],[4.7,10],[4.75,8.2]];
+T2.full=[[-4.75,7.6],[-5.45,5.4],[-5.55,3.2],[-5.35,1.3],[-4.6,.55],[-3.2,.9],[-1.6,1.8],[0,1.65],[1.6,1.75],[3.2,.85],[4.6,.5],[5.3,1.4],[5.55,2.8],[5.45,4.0],[5.1,5.7],[4.8,7.6],...T2.roots.slice().reverse()];
+T2.dentin=[[-4.75,7.6],[-4.35,7.0],[-4.9,5.2],[-5.0,3.3],[-4.7,2.1],[-3.2,2.4],[-1.6,3.2],[0,3.1],[1.6,3.15],[3.2,2.3],[4.5,2.0],[5.0,3.4],[4.75,5.5],[4.35,7.0],[4.8,7.6],...T2.roots.slice().reverse()];
+T2.pulp=[[-2.4,5.5],[-1.5,6.15],[0,6.35],[1.5,6.1],[2.4,5.4],[2.6,7.6],[2.3,8.9],[2.65,12.5],[2.95,17.4],[2.65,17.5],[2.1,12.7],[1.4,9.7],[0,9.35],[-1.4,9.7],[-2.1,12.7],[-2.65,17.3],[-2.95,17.2],[-2.65,12.5],[-2.3,8.9],[-2.6,7.6]];
 const IDEAL2={d:1.75,g:1,c:.5,round2:1,bevel2:0};
 const st2={...IDEAL2};
 function class2Svg(p,opt={}){
@@ -339,15 +371,15 @@ function class2Svg(p,opt={}){
  const wl=roundPath(path,rad);let cut=wl;
  const up=T2.mes.filter(q=>q[1]<yg).reverse();up.forEach(q=>cut+=` L${q[0]} ${q[1]}`);
  T2.occ.filter(q=>q[0]>start[0][0]&&q[0]<4.6).reverse().forEach(q=>cut+=` L${q[0]} ${q[1]-.1}`);cut+="Z";
- let g=`<path class="adj" d="${smooth(T2.outer.map(([x,y])=>[11.1-x,y]),false)} Z"/>`;
- g+=`<path class="enamel" d="${smooth(T2.outer,false)} Z"/><path class="dentin" d="${smooth(T2.dej,false)} Z"/><path class="dej" d="${smooth(T2.dej.slice(1,-1),false)}"/><path class="pulp" d="${smooth(T2.pulp)}"/><path class="cut" d="${cut}"/><path class="cutl" d="${wl}"/>`;
+ let g=`<path class="adj" d="${smooth(T2.full.map(([x,y])=>[11.1-x,y]))}"/>`;
+ g+=`${toothBase(T2)}<path class="cut" d="${cut}"/><path class="cutl" d="${wl}"/>${FADE(10.6,16)}`;
  if(!opt.bare){
   g+=`<path class="dim" d="M${xax} ${yg+.35} V${yg+.75} M${xs} ${yg+.35} V${yg+.75} M${xax} ${yg+.6} H${xs}"/><text class="dimt" x="${(xax+xs)/2}" y="${yg+1.15}" text-anchor="middle">${f2(p.g)} mm</text>
   <path class="dim" d="M${xd-.12} ${yd} H${xd-1.1} M${fd-.12} ${yf} H${xd-1.1} M${xd-.95} ${yd} V${yf}"/><text class="dimt" x="${xd-1.05}" y="${(yd+yf)/2+.12}" text-anchor="end">${f2(p.d)} mm</text>
   <path class="dim" d="M6.0 ${T2.contactLow} H7.3 M6.0 ${yg} H7.3 M7.15 ${T2.contactLow} V${yg}"/><text class="dimt" x="7.35" y="${(T2.contactLow+yg)/2+.12}">${p.c<.05?'in contact':f2(p.c)+' mm'}</text>`;
   if(p.c<.05)g+=`<circle class="flag" cx="5.55" cy="3.1" r=".6"/>`;
  }
- g+=`<text class="lbl" x="-6.2" y="4.3">D</text><text class="lbl" x="6.1" y="-0.9">M</text><text class="lbl2" x="7.6" y="8.6" text-anchor="middle">lower 5</text><text class="lbl2" x="0" y="8.0" text-anchor="middle">pulp</text>`;
+ g+=`<text class="lbl" x="-6.2" y="4.3">D</text><text class="lbl" x="6.1" y="-0.9">M</text><text class="lbl2" x="7.6" y="9.4" text-anchor="middle">lower 5</text><text class="lbl2" x="0" y="7.9" text-anchor="middle">pulp</text>`;
  return g}
 const RUB2=[
  ['Pulpal depth',RUB1[1][1]],
@@ -397,9 +429,10 @@ const G=(ok,lbl,why,g)=>[g!=null?g:(ok?4:1),lbl,why];
 const capOf=(rub,st)=>{const w=Math.min(...rub.map(r=>r[1](st)[0]));return w===4?'Every criterion at the ideal value.':w===1?'At least one fault.':'Acceptable, but not ideal everywhere.'};
 
 /* ---------- full metal crown, lower 6, buccolingual section ---------- */
-const FM={orig:[[-4.3,9.8],[-4.3,7.6],[-4.9,5.6],[-5.05,4.2],[-4.6,2.0],[-2.6,.3],[-1.3,1.1],[0,1.8],[1.3,.9],[2.6,0],[4.5,1.8],[5.0,4.0],[4.8,5.6],[4.3,7.6],[4.3,9.8]],
+const FM={orig:[[-4.3,7.6],[-4.9,5.6],[-5.05,4.2],[-4.6,2.0],[-2.6,.3],[-1.3,1.1],[0,1.8],[1.3,.9],[2.6,0],[4.5,1.8],[5.0,4.0],[4.8,5.6],[4.3,7.6]],
  bs:[[-4.3,7.6],[-4.9,5.6],[-5.05,4.2],[-4.6,2.0],[-2.6,.3]],ls:[[4.3,7.6],[4.8,5.6],[5.0,4.0],[4.5,1.8],[2.6,0]],
- pulp:[[-2.4,4.7],[-1.6,5.7],[0,5.9],[1.6,5.6],[2.4,4.6],[2.8,7.2],[2.3,9.8],[-2.3,9.8],[-2.8,7.2]],ym:6.9,gy:7.4};
+ pulp:PULP1,ym:6.9,gy:7.4};
+FM.rootL=densify([[0,19.2],[-1.0,18.6],[-2.4,15.6],[-3.5,12.3],[-4.15,9.4],[-4.3,7.6]]);FM.rootR=densify([[4.3,7.6],[4.15,9.4],[3.5,12.3],[2.4,15.6],[1.0,18.6],[0,19.2]]);
 const IDEALF={f:1.5,nf:1,t:6,c:.5,bev:1,rnd:1};const stF={...IDEALF};
 function axialSide(xs,ym,c,yTop,half,dir){/* dir +1 = buccal (inward is +x) */const x0=xs+dir*c,y0=ym-c*.9;return [[xs,ym],[xs+dir*c*.35,ym-c*.12],[x0,y0],[x0+dir*(y0-yTop)*Math.tan(half),yTop]]}
 function fmcSvg(p,opt={}){
@@ -407,17 +440,17 @@ function fmcSvg(p,opt={}){
  const TB=[-2.45,.3+p.f],F=[0,1.8+(p.f+p.nf)/2],TL=[2.45,p.nf];
  const yb=p.bev?TB[1]+1.25:TB[1]+.12,yl=TL[1]+.18;
  const B=axialSide(xsb,ym,p.c,yb,half,1),L=axialSide(xsl,ym,p.c,yl,half,-1).reverse();
- const pts=[[-4.3,9.8],[-4.3,7.6],[lerpXatY(FM.bs,7.25),7.25],...B,TB,F,TL,...L,[lerpXatY(FM.ls,7.25),7.25],[4.3,7.6],[4.3,9.8]];
- const r=p.rnd?.32:0;const rad=pts.map((q,i)=>(i>=5&&i<=pts.length-6)?(q===B[2]||q===L[1]?.15:(q===B[1]||q===L[2]?c2(p.c):r)):0);
+ const pts=[...FM.rootL.slice(0,-1),[-4.3,7.6],[lerpXatY(FM.bs,7.25),7.25],...B,TB,F,TL,...L,[lerpXatY(FM.ls,7.25),7.25],...FM.rootR];
+ const r=p.rnd?.32:0,mid=new Set([TB,F,TL,B[3],L[0]]);const rad=pts.map(q=>q===B[2]||q===L[1]?.15:(q===B[1]||q===L[2])?c2(p.c):mid.has(q)?r:0);
  function c2(c){return Math.min(.3,c*.5)}
  const prep=roundPath(pts,rad)+'Z';
- let g=`<rect class="ging" x="-6.6" y="${FM.gy}" width="2.3" height="3" rx=".4"/><rect class="ging" x="4.3" y="${FM.gy}" width="2.3" height="3" rx=".4"/>
- <path class="removed" d="${smooth(FM.orig,false)}Z"/><path class="prep" d="${prep}"/><path class="pulp" d="${smooth(FM.pulp)}"/><path class="ghost" d="${smooth(FM.orig,false)}"/>`;
+ let g=`<path class="removed" d="${smooth(FM.orig,false)}Z"/><path class="prep" d="${prep}"/><path class="hatch" d="${prep}"/><path class="pulp" d="${smooth(FM.pulp)}"/><path class="ghost" d="${smooth(FM.orig,false)}"/>
+ <path class="ging" d="M-7.2 8.6 Q-6.2 7.3 -4.33 7.62 L-3.7 12.4 L-7.2 12.4Z"/><path class="ging" d="M7.2 8.6 Q6.2 7.3 4.33 7.62 L3.7 12.4 L7.2 12.4Z"/>${FADE(10.3,16)}`;
  if(!opt.bare){
   g+=`<path class="dim" d="M-2.6 .3 L${TB[0]} ${TB[1]}"/><text class="dimt" x="-3.0" y="${(.3+TB[1])/2+.1}" text-anchor="end">${f2(p.f)} mm</text>
   <path class="dim" d="M2.6 0 L${TL[0]} ${TL[1]}"/><text class="dimt" x="3.0" y="${TL[1]/2+.1}">${f2(p.nf)} mm</text>
   <text class="dimt" x="0" y="-.6" text-anchor="middle">taper ${p.t}°</text><text class="dimt" x="${xsb+.2}" y="${ym+1.15}">chamfer ${f2(p.c)} mm</text>
-  <text class="lbl2" x="-5.3" y="9.6" text-anchor="middle">gingiva</text><text class="lbl2" x="0" y="8.4" text-anchor="middle">pulp</text>`;
+  <text class="lbl2" x="-5.6" y="9.3" text-anchor="middle">gingiva</text><text class="lbl2" x="0" y="7.95" text-anchor="middle">pulp</text>`;
   if(!p.bev)g+=`<circle class="flag" cx="${TB[0]-.9}" cy="${TB[1]+.3}" r=".55"/>`;
  }
  g+=`<text class="lbl" x="-6.3" y="4.2">B</text><text class="lbl" x="6.1" y="4.2">L</text>`;
@@ -434,30 +467,31 @@ const RUBF=[
 const SPEC_F=[{t:'r',id:'fF',k:'f',l:'Functional cusp clearance',min:.6,max:2.8,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'fN',k:'nf',l:'Non-functional cusp clearance',min:.4,max:2,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'fT',k:'t',l:'Total taper',min:0,max:24,step:1,f:v=>v+'°'},{t:'r',id:'fC',k:'c',l:'Chamfer width',min:.2,max:1.2,step:.05,f:v=>f2(v)+' mm'},{t:'g',k:'bev',l:'Functional cusp bevel',o:[[1,'Present'],[0,'Absent']]},{t:'g',k:'rnd',l:'Line angles',o:[[1,'Rounded'],[0,'Sharp']]}];
 
 /* ---------- veneered (metal-ceramic) prep, upper premolar, buccolingual section ---------- */
-const VN={orig:[[-3.4,9.8],[-3.4,7.8],[-4.0,5.6],[-4.25,3.6],[-3.6,1.4],[-1.8,0],[-.8,1.4],[0,2.2],[.8,1.6],[1.8,.7],[3.6,2.2],[4.1,4.2],[3.9,5.8],[3.4,7.8],[3.4,9.8]],
+const VN={orig:[[-3.4,7.8],[-4.0,5.6],[-4.25,3.6],[-3.6,1.4],[-1.8,0],[-.8,1.4],[0,2.2],[.8,1.6],[1.8,.7],[3.6,2.2],[4.1,4.2],[3.9,5.8],[3.4,7.8]],
  bs:[[-3.4,7.8],[-4.0,5.6],[-4.25,3.6],[-3.6,1.4],[-1.8,0]],ls:[[3.4,7.8],[3.9,5.8],[4.1,4.2],[3.6,2.2],[1.8,.7]],
- pulp:[[-1.5,4.3],[-.8,5.2],[0,5.4],[.8,5.1],[1.4,4.6],[1.7,7.2],[1.2,9.8],[-1.2,9.8],[-1.7,7.2]],ym:7.1,gy:7.6};
+ pulp:[[-1.3,4.6],[-.7,5.35],[0,5.55],[.7,5.25],[1.2,4.75],[1.4,7.3],[.9,9.2],[.45,14],[.18,19.5],[-.18,19.5],[-.45,14],[-.9,9.2],[-1.4,7.3]],ym:7.1,gy:7.6};
+VN.rootL=densify([[0,21],[-1.2,19.5],[-2.3,16],[-3.0,12.5],[-3.35,9.6],[-3.4,7.8]]);VN.rootR=densify([[3.4,7.8],[3.35,9.6],[3.0,12.5],[2.3,16],[1.2,19.5],[0,21]]);
 const IDEALV={d:1.35,s:1,c:.5,o:1.8,two:1,bev:1};const stV={...IDEALV};
 function venSvg(p,opt={}){
  const ym=VN.ym,xsb=lerpXatY(VN.bs,ym),xsl=lerpXatY(VN.ls,ym),half=3*Math.PI/180;
  const sh=[xsb+p.s,ym],P1=[lerpXatY(VN.bs,3.6)+p.d,3.6],TB=[-1.5,p.o],F=[0,2.2+p.o*.75],TL=[1.6,.7+1.5];
  const buc=p.two?[[xsb,ym],[xsb+.02,ym-.02],sh,P1,TB]:[[xsb,ym],[xsb+.02,ym-.02],sh,TB];
  const yl=p.bev?TL[1]+1.15:TL[1]+.15,L=axialSide(xsl,ym,p.c,yl,half,-1).reverse();
- const pts=[[-3.4,9.8],[-3.4,7.8],[lerpXatY(VN.bs,7.45),7.45],...buc,F,TL,...L,[lerpXatY(VN.ls,7.45),7.45],[3.4,7.8],[3.4,9.8]];
+ const pts=[...VN.rootL,[lerpXatY(VN.bs,7.45),7.45],...buc,F,TL,...L,[lerpXatY(VN.ls,7.45),7.45],...VN.rootR];
  const rad=pts.map((q,i)=>q===sh?.12:q===P1?.25:(q===TB||q===F||q===TL||q===L[0])?.3:q===L[2]?Math.min(.3,p.c*.5):0);
  const prep=roundPath(pts,rad)+'Z';
  /* reduction actually achieved at the occlusal third (y = 2.0) */
  const segX=(a,b,y)=>a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]);
  const occ3=(p.two?segX(P1,TB,2.0):segX(sh,TB,2.0))-lerpXatY(VN.bs,2.0);
  p._occ3=occ3;
- let g=`<rect class="ging" x="-6.6" y="${VN.gy}" width="3.22" height="3" rx=".4"/><rect class="ging" x="3.38" y="${VN.gy}" width="3.22" height="3" rx=".4"/>
- <path class="removed" d="${smooth(VN.orig,false)}Z"/><path class="prep" d="${prep}"/><path class="pulp" d="${smooth(VN.pulp)}"/><path class="ghost" d="${smooth(VN.orig,false)}"/>`;
+ let g=`<path class="removed" d="${smooth(VN.orig,false)}Z"/><path class="prep" d="${prep}"/><path class="hatch" d="${prep}"/><path class="pulp" d="${smooth(VN.pulp)}"/><path class="ghost" d="${smooth(VN.orig,false)}"/>
+ <path class="ging" d="M-7.2 8.8 Q-5.6 7.5 -3.42 7.82 L-2.95 12.6 L-7.2 12.6Z"/><path class="ging" d="M7.2 8.8 Q5.6 7.5 3.42 7.82 L2.95 12.6 L7.2 12.6Z"/>${FADE(10.4,16)}`;
  if(!opt.bare){
   g+=`<path class="dim" d="M${xsb} ${ym+.35} V${ym+.75} M${sh[0]} ${ym+.35} V${ym+.75} M${xsb} ${ym+.6} H${sh[0]}"/><text class="dimt" x="${xsb-.1}" y="${ym+1.2}">shoulder ${f2(p.s)} mm</text>
   <path class="dim" d="M${lerpXatY(VN.bs,3.6)} 3.6 H${P1[0]}"/><text class="dimt" x="${lerpXatY(VN.bs,3.6)-.15}" y="3.3" text-anchor="end">${f2(p.d)}</text>
   <path class="dim" d="M-1.8 0 L${TB[0]} ${TB[1]}"/><text class="dimt" x="-2.2" y="${TB[1]/2+.1}" text-anchor="end">${f2(p.o)} mm</text>
   <text class="dimt" x="${xsl-.3}" y="${ym+1.2}" text-anchor="end">chamfer ${f2(p.c)} mm</text>
-  <text class="lbl2" x="-2.0" y="-.6" text-anchor="middle">veneered (buccal)</text><text class="lbl2" x="2.2" y="-.6" text-anchor="middle">metal (palatal)</text><text class="lbl2" x="0" y="8.4" text-anchor="middle">pulp</text>`;
+  <text class="lbl2" x="-2.0" y="-.6" text-anchor="middle">veneered (buccal)</text><text class="lbl2" x="2.2" y="-.6" text-anchor="middle">metal (palatal)</text><text class="lbl2" x="0" y="8.1" text-anchor="middle">pulp</text>`;
   if(!p.two)g+=`<circle class="flag" cx="${lerpXatY(VN.bs,2.0)+.6}" cy="2.0" r=".6"/>`;
   if(!p.bev)g+=`<circle class="flag" cx="${TL[0]+.9}" cy="${TL[1]+.3}" r=".55"/>`;
  }
@@ -475,53 +509,102 @@ const RUBV=[
 const SPEC_V=[{t:'r',id:'vD',k:'d',l:'Buccal reduction',min:.6,max:2.2,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'vS',k:'s',l:'Buccal shoulder width',min:.5,max:1.7,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'vC',k:'c',l:'Palatal chamfer',min:.2,max:1.1,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'vO',k:'o',l:'Occlusal reduction, veneered cusp',min:.8,max:2.8,step:.05,f:v=>f2(v)+' mm'},{t:'g',k:'two',l:'Buccal reduction planes',o:[[1,'Two planes'],[0,'Single plane']]},{t:'g',k:'bev',l:'Palatal functional cusp bevel',o:[[1,'Present'],[0,'Absent']]}];
 
 let crT='fmc';
-const CR={fmc:{st:stF,ideal:IDEALF,spec:SPEC_F,rub:RUBF,svg:fmcSvg,h:'Full metal crown',vb:'-6.6 -1.4 13.2 11.6',note:'Buccolingual cross-section of a lower first molar. Dashed: the tooth before preparation. Schematic, in millimetres. Values are standard textbook targets, not a BUE sheet.'},
- ven:{st:stV,ideal:IDEALV,spec:SPEC_V,rub:RUBV,svg:venSvg,h:'Veneered (metal-ceramic) prep',vb:'-6.6 -1.4 13.2 11.6',note:'Buccolingual cross-section of an upper premolar, veneered on the buccal. Dashed: the tooth before preparation. Schematic, in millimetres. Values are standard textbook targets, not a BUE sheet.'}};
+const CR={fmc:{st:stF,ideal:IDEALF,spec:SPEC_F,rub:RUBF,svg:fmcSvg,h:'Full metal crown',vb:'-6.6 -1.4 13.2 15.2',note:'Buccolingual cross-section of a lower first molar. Dashed: the tooth before preparation. Schematic, in millimetres. Values are standard textbook targets, not a BUE sheet.'},
+ ven:{st:stV,ideal:IDEALV,spec:SPEC_V,rub:RUBV,svg:venSvg,h:'Veneered (metal-ceramic) prep',vb:'-6.6 -1.4 13.2 15.2',note:'Buccolingual cross-section of an upper premolar, veneered on the buccal. Dashed: the tooth before preparation. Schematic, in millimetres. Values are standard textbook targets, not a BUE sheet.'}};
 function drawCr(){const c=CR[crT];$('svgCr').setAttribute('viewBox',c.vb);$('svgCr').innerHTML=c.svg(c.st);syncCtl($('crCtl'),c.spec,c.st);$('gCr').innerHTML=gradeTable(c.rub,c.st);$('capCr').textContent=capOf(c.rub,c.st)}
 function setCr(t){crT=t;const c=CR[t];$('crH').textContent=c.h;$('crNote').textContent=c.note;$('crSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===t));buildCtl($('crCtl'),c.spec,c.st,drawCr);drawCr()}
 $('crSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>setCr(b.dataset.c));
 $('crReset').onclick=()=>{const c=CR[crT];Object.assign(c.st,c.ideal);drawCr()};
 
 /* ---------- occlusion block ---------- */
-const IDEALB={ha:22,hp:18,wa:5,wp:10,off:0,sec:1,seal:1,fin:1};const stB={...IDEALB};
-function blockSvgs(p){
- /* side view: upper cast, base at the top; anterior to the right */
- const ya=8,ypst=10,xa=56,xp=9,oa=ya+p.ha,op=ypst+p.hp;
- let a=`<line x1="2" y1="1" x2="64" y2="1" class="bdim" stroke-dasharray="1 .8"/><text class="blbl" x="3" y="-.1">cast base</text>
- <path class="cast" d="M4 1 H62 V6 Q60 7.5 ${xa} ${ya} Q50 11.5 44 12.2 L14 12.8 Q9 12.6 ${xp} ${ypst} Q5 8 4 6Z"/>
- <path class="rbase" d="M${xa} ${ya} Q50 11.5 44 12.2 L14 12.8 Q9 12.6 ${xp} ${ypst} L${xp+1} ${ypst+.8} Q10 13.8 14 14 L44 13.4 Q50.5 12.8 ${xa-.4} ${ya+1.4}Z"/>
- <path class="wax" d="M${xp+1.5} ${ypst+1.6} Q10.5 13.9 14 14 L44 13.4 Q50.5 12.8 ${xa-.4} ${ya+1.4} Q${xa+.6} ${(ya+oa)/2} ${xa-.3} ${oa} L${xp+1.6} ${op} Q${xp+.6} ${(ypst+op)/2+2} ${xp+1.5} ${ypst+1.6}Z"/>`;
- if(!p.seal)a+=`<path d="M14 14.05 L44 13.45" stroke="var(--plate)" stroke-width=".45"/><circle class="bflag" cx="29" cy="13.7" r="2.2"/>`;
- if(!p.fin)a+=[[20,20],[33,22],[46,19],[26,26],[40,27]].map(([x,y])=>`<circle class="void" cx="${x}" cy="${y}" r=".55"/>`).join('');
- a+=`<path class="bdim" d="M${xa+2.5} ${ya} V${oa} M${xa+1.8} ${ya} H${xa+3.2} M${xa+1.8} ${oa} H${xa+3.2}"/><text class="bdimt" x="${xa+3.6}" y="${(ya+oa)/2+.7}">${f2(p.ha)}</text>
- <path class="bdim" d="M${xp-3} ${ypst} V${op} M${xp-3.7} ${ypst} H${xp-2.3} M${xp-3.7} ${op} H${xp-2.3}"/><text class="bdimt" x="${xp-3.6}" y="${(ypst+op)/2+.7}" text-anchor="end">${f2(p.hp)}</text>
- <text class="blbl" x="${xa-1}" y="${ya-1}" text-anchor="end">labial sulcus</text><text class="blbl" x="33" y="${Math.max(oa,op)+3.2}" text-anchor="middle">occlusal plane</text><text class="blbl" x="64" y="42" text-anchor="end">anterior →</text>`;
- /* cross-section through the rim */
- const w=p.sec?p.wa:p.wp,top=w+3,cx=p.off,y0=10.3,y1=28;
- let b=`<path class="cast" d="M-11 -2 H11 V3 Q7 4 5 6.5 Q2 9.4 0 9.6 Q-2 9.4 -5 6.5 Q-7 4 -11 3Z"/>
- <path class="wax" d="${(()=>{const yb=x=>Math.max(5.9,11.15-.115*x*x),n=12,xs=[...Array(n+1)].map((_,i)=>cx-top/2+i*top/n);return "M"+xs.map(x=>`${x.toFixed(2)} ${yb(x).toFixed(2)}`).join(" L")+` L${cx+w/2} ${y1} L${cx-w/2} ${y1}Z`})()}"/>
- <path class="rbase" d="M-7 4.6 Q-5 6.8 -2.5 8.8 Q0 10 2.5 8.8 Q5 6.8 7 4.6 L7.2 5.6 Q5.2 7.9 2.7 9.9 Q0 11.1 -2.7 9.9 Q-5.2 7.9 -7.2 5.6Z"/>
- <line x1="0" y1="7" x2="0" y2="${y1+2.5}" class="bdim" stroke-dasharray=".7 .6"/><text class="blbl" x=".5" y="${y1+6}">ridge crest</text>
- <path class="bdim" d="M${cx-w/2} ${y1+1} H${cx+w/2} M${cx-w/2} ${y1+.4} V${y1+1.6} M${cx+w/2} ${y1+.4} V${y1+1.6}"/><text class="bdimt" x="${cx}" y="${y1+3.4}" text-anchor="middle">${f2(w)} mm</text>
- <text class="blbl" x="0" y="-3.6" text-anchor="middle">${p.sec?'anterior':'posterior'} section</text>`;
- if(!p.seal)b+=`<path d="M${cx-top/2+.5} ${(11.15-.115*(cx-top/2+.5)**2)+.15} Q${cx} ${11.6+.3} ${cx+top/2-.5} ${(11.15-.115*(cx+top/2-.5)**2)+.15}" stroke="var(--plate)" stroke-width=".55" fill="none"/>`;
- if(!p.fin)b+=[[-1.2,16],[1,21],[-.4,25]].map(([x,y])=>`<circle class="void" cx="${x+cx}" cy="${y}" r=".5"/>`).join('');
- return [a,b];
+const IDEALB={arch:1,ha:22,hp:18,wa:5,wp:10,inc:8,off:0,fit:1,depth:1,even:1,relief:1,bfin:1,plane:1,wfin:1};const stB={...IDEALB,_arch:1};
+const ARCH={1:{ha:22,hp:18,name:'Upper'},0:{ha:18,hp:16,name:'Lower'}};
+function normals(P){return P.map((q,i)=>{const a=P[Math.max(i-1,0)],b=P[Math.min(i+1,P.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]})}
+const pl2=P=>'M'+P.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L');
+function sideView(p){
+ const up=p.arch===1,S=10;
+ /* tissue surface of the cast, anterior (left) to posterior, drawn as for an upper cast (cast above, rim below) */
+ const tissue=densify(up?[[0,4],[.5,7.5],[2,S],[4.6,14.3],[8,15.6],[20,16],[34,16.3],[39.5,17.6],[44,17.4],[46.8,14.4],[49.5,15.0],[51,13],[52,8]]
+  :[[0,4],[.5,7.5],[2,S],[4.6,14.3],[8,15.6],[20,16],[34,16.2],[39,16.6],[42,18],[44.5,21.6],[47.5,21.9],[50,18.5],[51.2,15],[52,8]],4);
+ const start=p.depth?2:3.6,endX=up?49.6:50.6;
+ let inner=tissue.filter(q=>q[0]>=start&&q[0]<=endX);
+ if(!p.fit)inner=inner.map(q=>q[0]>12&&q[0]<36?[q[0],q[1]+.55*Math.sin((q[0]-12)/24*Math.PI)]:q);
+ if(up&&p.relief)inner=inner.map(q=>q[0]>46.5&&q[0]<49.8?[q[0],q[1]-.75*Math.sin((q[0]-46.5)/3.3*Math.PI)]:q);
+ const N=normals(inner),th=q=>p.even?1.5:1.5+.95*Math.sin(q[0]/5.2);
+ let outer=inner.map((q,i)=>[q[0]+N[i][0]*th(q),q[1]+N[i][1]*th(q)]);
+ if(!p.bfin)outer=outer.map((q,i)=>i%2?[q[0],q[1]+.35]:q);
+ const base=pl2([...inner,...outer.slice().reverse()])+'Z';
+ const castPath=pl2([[0,0],...tissue,[52,0]])+'Z';
+ /* rim */
+ const rEnd=up?43.5:41.2,rimTop=outer.filter(q=>q[0]>=3.1&&q[0]<=rEnd);
+ const topY=x=>lerpY(rimTop,x),ia=p.inc*Math.PI/180;
+ const front=[rimTop[0][0],rimTop[0][1]],oa=S+p.ha,op=S+p.hp;
+ const ax=front[0]-(oa-front[1])*Math.tan(ia),px=rEnd-1.8;
+ let occ=[];for(let i=0;i<=24;i++){const x=ax+(px-ax)*i/24,y=oa+(op-oa)*i/24+(p.plane?0:.75*Math.sin(i/24*Math.PI*3));occ.push([x,y])}
+ const rim=pl2([...rimTop,[rEnd,topY(rEnd)+(up?.6:.6)],...occ.slice().reverse(),front])+'Z';
+ let shapes=`<path class="cast" d="${castPath}"/><path class="casth" d="${castPath}"/><path class="rbase" d="${base}"/><path class="wax" d="${rim}"/>`;
+ if(!up)shapes+=`<path class="pad" d="${pl2(tissue.filter(q=>q[0]>=41.5&&q[0]<=51.2))}Z" opacity=".0"/>`;
+ if(!p.wfin)shapes+=[[14,21],[22,24],[30,20.5],[36,23.5],[18,26]].map(([x,y])=>`<circle class="void" cx="${x}" cy="${Math.min(y,S+Math.min(p.ha,p.hp)-1.2)}" r=".55"/>`).join('');
+ const fy=y=>up?y:42-y,G0=up?'':' transform="translate(0 42) scale(1 -1)"';
+ let t=`<g${G0}>${shapes}</g>`;
+ t+=`<line x1="-4" x2="56" y1="${fy(S)}" y2="${fy(S)}" class="bdim" stroke-dasharray="1 .8"/><text class="blbl" x="30" y="${fy(S)+(up?-0.8:1.9)}" text-anchor="middle">depth of sulcus: measure heights from here</text>`;
+ t+=`<path class="bdim" d="M-2.6 ${fy(S)} V${fy(oa)} M-3.3 ${fy(oa)} H-1.9"/><text class="bdimt" x="-3.2" y="${(fy(S)+fy(oa))/2+.6}" text-anchor="end">${f2(p.ha)}</text>
+ <path class="bdim" d="M${px-1.2} ${fy(S)} V${fy(op)} M${px-1.9} ${fy(op)} H${px-.5}"/><text class="bdimt" x="${px-1.9}" y="${fy((S+op)/2+3.2)+.6}" text-anchor="end">${f2(p.hp)}</text>`;
+ t+=`<text class="blbl" x="${(ax+px)/2}" y="${fy((oa+op)/2)+(up?2.4:-1.4)}" text-anchor="middle">occlusal plane</text>`;
+ t+=up?`<text class="blbl" x="48.5" y="${fy(22.2)}" text-anchor="middle">tuberosity</text>`+(p.relief?`<text class="blbl" x="55" y="${fy(13.2)}" text-anchor="end">post dam</text>`:''):`<text class="blbl" x="49" y="${fy(25.2)}" text-anchor="middle">retromolar pad</text>`;
+ t+=`<text class="blbl" x="0" y="${up?41.5:1.2}">anterior</text><text class="blbl" x="52" y="${up?41.5:1.2}" text-anchor="end">posterior</text>`;
+ if(!p.fit)t+=`<circle class="bflag" cx="24" cy="${fy(16.6)}" r="2.6"/>`;
+ if(!p.depth)t+=`<circle class="bflag" cx="2.6" cy="${fy(11.6)}" r="2.2"/>`;
+ if(up&&!p.relief)t+=`<circle class="bflag" cx="48" cy="${fy(15)}" r="2.2"/>`;
+ return t;
+}
+function occlView(p){
+ const up=p.arch===1,Rx=18.5,Ry=21;
+ const crest=[];for(let a=-92;a<=92;a+=4){const r=a*Math.PI/180;crest.push([Rx*Math.sin(r),-Ry*Math.cos(r)])}
+ const tailL=up?13:10.5;crest.unshift([-Rx*.99,tailL]);crest.push([Rx*.99,tailL]);
+ const N=normals(crest).map(([x,y])=>[-x,-y]);/* outward */
+ const wAt=i=>{const a=Math.abs(i/(crest.length-1)*2-1);return p.wa+(p.wp-p.wa)*Math.min(1,a/.75)};
+ const shift=i=>{const a=Math.abs(i/(crest.length-1)*2-1);return 1.4*Math.max(0,1-a/.6)-p.off};
+ const ctr=crest.map((q,i)=>[q[0]+N[i][0]*shift(i),q[1]+N[i][1]*shift(i)]);
+ const o=ctr.map((q,i)=>[q[0]+N[i][0]*wAt(i)/2,q[1]+N[i][1]*wAt(i)/2]),n=ctr.map((q,i)=>[q[0]-N[i][0]*wAt(i)/2,q[1]-N[i][1]*wAt(i)/2]);
+ const sulc=crest.map((q,i)=>[q[0]+N[i][0]*5.2,q[1]+N[i][1]*5.2]),inn=crest.map((q,i)=>[q[0]-N[i][0]*5.2,q[1]-N[i][1]*5.2]);
+ let g=`<path class="rbase" d="${pl2([...sulc,...(up?[]:inn.slice().reverse())])}${up?'':'Z'}" ${up?'':''}/>`;
+ if(up)g=`<path class="rbase" d="${pl2(sulc)} Z"/><path class="palate" d="${pl2(inn)} Z" opacity=".55"/>`;
+ if(!up)g+=`<ellipse class="pad" cx="${-Rx}" cy="${tailL+4.2}" rx="2.6" ry="3.4"/><ellipse class="pad" cx="${Rx}" cy="${tailL+4.2}" rx="2.6" ry="3.4"/>`;
+ g+=`<path class="wax" d="${pl2([...o,...n.slice().reverse()])}Z"/><path class="crest" d="${pl2(crest)}"/>`;
+ if(!p.wfin)g+=[[-6,-20.5],[9,-17.5],[-16,-4],[15.5,2]].map(([x,y])=>`<circle class="void" cx="${x}" cy="${y}" r=".6"/>`).join('');
+ const mid=Math.floor(crest.length/2),pi=3;
+ g+=`<path class="bdim" d="${pl2([o[mid],n[mid]])}"/><text class="bdimt" x="${o[mid][0]+1.2}" y="${(o[mid][1]+n[mid][1])/2-3.2}">${f2(p.wa)}</text>`;
+ g+=`<path class="bdim" d="${pl2([o[pi],n[pi]])}"/><text class="bdimt" x="${o[pi][0]-1}" y="${o[pi][1]+3.4}" text-anchor="middle">${f2(p.wp)}</text>`;
+ g+=`<text class="blbl" x="0" y="${-Ry-7.4}" text-anchor="middle">anterior</text><text class="blbl" x="0" y="${up?-3:2}" text-anchor="middle">${up?'palate':'tongue space'}</text><text class="blbl" x="0" y="${tailL+9.5}" text-anchor="middle">${up?'upper, from below':'lower, from above'} · dashed: ridge crest</text>`;
+ return g;
 }
 const within=(v,t,tol)=>Math.abs(v-t)<=tol;
+const tri=(ok,near)=>ok?4:near?3:1;
 const RUBB=[
- ['Height, anterior (22 mm)',p=>within(p.ha,22,1)?G(1,'Proper','About 22 mm from the depth of the labial sulcus.'):G(0,p.ha>22?'Too high':'Too low',`${f2(p.ha)} mm.`,within(p.ha,22,1.6)?3:1)],
- ['Height, posterior (18 mm)',p=>within(p.hp,18,1)?G(1,'Proper','About 18 mm posteriorly.'):G(0,p.hp>18?'Too high':'Too low',`${f2(p.hp)} mm.`,within(p.hp,18,1.6)?3:1)],
- ['Width, anterior (5 mm)',p=>within(p.wa,5,1)?G(1,'Proper','About 5 mm anteriorly.'):G(0,p.wa>5?'Too wide':'Too narrow',`${f2(p.wa)} mm.`,within(p.wa,5,1.6)?3:1)],
- ['Width, posterior (10 mm)',p=>within(p.wp,10,1)?G(1,'Proper','About 10 mm posteriorly.'):G(0,p.wp>10?'Too wide':'Too narrow',`${f2(p.wp)} mm.`,within(p.wp,10,1.6)?3:1)],
- ['Centred over the ridge crest',p=>Math.abs(p.off)<=.5?G(1,'Proper','Rim centred over the crest of the ridge.'):G(0,'Off-centre',`${f2(Math.abs(p.off))} mm ${p.off>0?'palatal':'buccal'} of the crest.`)],
- ['Wax sealed to the record base',p=>p.seal?G(1,'Sealed','No gap between rim and base.'):G(0,'Gaps','The rim can lift or shift off the base.')],
- ['Overall finish',p=>p.fin?G(1,'Smooth','No voids or tool marks.'):G(0,'Voids or tool marks','Fill voids and smooth the wax.')]
+ ['Trial denture base fit',p=>p.fit?G(1,'Proper','Seats fully and doesn\'t rock.'):G(0,'Rocks','A gap under the base: it rocks on the cast.')],
+ ['Base reaches full depth of vestibule',p=>p.depth?G(1,'Proper','The flange reaches the depth of the sulcus.'):G(0,'Short','The flange stops short of the sulcus.')],
+ ['Even thickness of base',p=>p.even?G(1,'Even','About 1.5 mm all over.'):G(0,'Uneven','Thick and thin areas.')],
+ ['Proper relief and post dam',p=>p.relief?G(1,'Proper',p.arch?'Post dam at the posterior border.':'Relief where needed.'):G(0,'Missing',p.arch?'No post dam at the posterior border.':'Relief missing.')],
+ ['Proper finish of base',p=>p.bfin?G(1,'Smooth','Smooth, rounded borders.'):G(0,'Rough edges','Trim and smooth the borders.')],
+ ['Wax height',p=>{const A=ARCH[p.arch],okA=within(p.ha,A.ha,1),okP=within(p.hp,A.hp,1),nA=within(p.ha,A.ha,1.6),nP=within(p.hp,A.hp,1.6);return[tri(okA&&okP,nA&&nP),okA&&okP?'Proper':'Off',`${f2(p.ha)} anterior, ${f2(p.hp)} posterior. Target ${A.ha} and ${A.hp} mm${p.arch?'':' (lower values from the textbook)'}.`]}],
+ ['Wax width',p=>{const okA=p.wa>=4&&p.wa<=6,okP=within(p.wp,10,1),nA=p.wa>=3.5&&p.wa<=6.5,nP=within(p.wp,10,1.6);return[tri(okA&&okP,nA&&nP),okA&&okP?'Proper':'Off',`${f2(p.wa)} anterior, ${f2(p.wp)} posterior. Target 5 and 10 mm.`]}],
+ ['Proper labial inclination of wax',p=>[tri(p.inc>=5&&p.inc<=15,p.inc>=2&&p.inc<=19),p.inc>=5&&p.inc<=15?'Proper':p.inc<5?'Too upright':'Flares too much',`The labial face should flare forward slightly to support the lip. The app takes about 5–15° as proper; your TA judges this by eye.`]],
+ ['Even occlusal plane',p=>p.plane?G(1,'Even','Flat on a warm plate.'):G(0,'Uneven','Flatten it on a warm plate or glass slab.')],
+ ['Proper finishing of wax',p=>p.wfin?G(1,'Smooth','Flamed and polished.'):G(0,'Voids or tool marks','Fill voids, flame and polish.')]
 ];
-const SPEC_B=[{t:'r',id:'bHa',k:'ha',l:'Height, anterior',min:17,max:27,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bHp',k:'hp',l:'Height, posterior',min:14,max:23,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bWa',k:'wa',l:'Width, anterior',min:2,max:9,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bWp',k:'wp',l:'Width, posterior',min:6,max:14,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bOff',k:'off',l:'Off the ridge crest',min:-3,max:3,step:.25,f:v=>v===0?'centred':`${f2(Math.abs(v))} mm ${v>0?'palatal':'buccal'}`},{t:'g',k:'sec',l:'Cross-section shown',o:[[1,'Anterior'],[0,'Posterior']]},{t:'g',k:'seal',l:'Wax to record base',o:[[1,'Sealed'],[0,'Gaps']]},{t:'g',k:'fin',l:'Finish',o:[[1,'Smooth'],[0,'Voids']]}];
-function drawB(){const[a,b]=blockSvgs(stB);$('svgB1').innerHTML=a;$('svgB2').innerHTML=b;syncCtl($('bCtl'),SPEC_B,stB);$('gB').innerHTML=gradeTable(RUBB,stB);$('capB').textContent=capOf(RUBB,stB)}
+const RUBBX=['Over the ridge crest (not on the mark sheet)',p=>Math.abs(p.off)<=.6?G(1,'Proper','Over the crest at the back, slightly in front of it at the front.'):G(0,'Off the crest',`${f2(Math.abs(p.off))} mm ${p.off>0?'inside':'outside'} the crest.`,3)];
+const SPEC_B=[{t:'g',k:'arch',l:'Block',o:[[1,'Upper'],[0,'Lower']]},{t:'r',id:'bHa',k:'ha',l:'Wax height, anterior',min:14,max:27,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bHp',k:'hp',l:'Wax height, posterior',min:12,max:23,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bWa',k:'wa',l:'Wax width, anterior',min:2,max:9,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bWp',k:'wp',l:'Wax width, posterior',min:6,max:14,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bInc',k:'inc',l:'Labial inclination',min:-8,max:28,step:1,f:v=>v>0?`flares ${v}°`:v<0?`leans back ${-v}°`:'vertical'},{t:'r',id:'bOff',k:'off',l:'Rim off the crest',min:-3,max:3,step:.25,f:v=>v===0?'on the crest':`${f2(Math.abs(v))} mm ${v>0?'inside':'outside'}`},
+ {t:'g',k:'fit',l:'Base fit',o:[[1,'Fits'],[0,'Rocks']]},{t:'g',k:'depth',l:'Base flange',o:[[1,'Full depth'],[0,'Short']]},{t:'g',k:'even',l:'Base thickness',o:[[1,'Even'],[0,'Uneven']]},{t:'g',k:'relief',l:'Relief and post dam',o:[[1,'Present'],[0,'Missing']]},{t:'g',k:'bfin',l:'Base finish',o:[[1,'Smooth'],[0,'Rough']]},{t:'g',k:'plane',l:'Occlusal plane',o:[[1,'Even'],[0,'Uneven']]},{t:'g',k:'wfin',l:'Wax finish',o:[[1,'Smooth'],[0,'Voids']]}];
+function drawB(){
+ if(stB.arch!==stB._arch){stB.ha=ARCH[stB.arch].ha;stB.hp=ARCH[stB.arch].hp;stB._arch=stB.arch}
+ $('svgB1').innerHTML=sideView(stB);$('svgB2').innerHTML=occlView(stB);syncCtl($('bCtl'),SPEC_B,stB);
+ const rows=[...RUBB,RUBBX];$('gB').innerHTML=gradeTable(rows,stB);
+ const est=RUBB.reduce((a,r)=>{const g=r[1](stB)[0];return a+(g===4?3:g===3?2:0)},0);
+ $('capB').textContent=`Estimated mark: ${est} / 30 on the BUE sheet. The app's estimate, not your TA's.`;
+}
 buildCtl($('bCtl'),SPEC_B,stB,drawB);
-$('bReset').onclick=()=>{Object.assign(stB,IDEALB);drawB()};
+$('bReset').onclick=()=>{const a=stB.arch;Object.assign(stB,IDEALB,{arch:a,_arch:a,ha:ARCH[a].ha,hp:ARCH[a].hp});drawB()};
 
 /* ---------- spot the error ---------- */
 const ERR=[
@@ -556,8 +639,8 @@ function spotNext(){
  sp.n++;let e;do{e=ERR[Math.floor(Math.random()*ERR.length)]}while(e===sp.last);sp.last=e;sp.cur=e;sp.done=false;
  const svg=$('svgS');
  if(e.c==='fmc'||e.c==='ven'){const c=CR[e.c];svg.setAttribute('viewBox',c.vb);svg.innerHTML=c.svg({...c.ideal,...e.p},{bare:true});$('capS').textContent=c.h+', buccolingual section. Dashed: before preparation.'}
- else if(e.c===1){svg.setAttribute('viewBox','-6.2 -1.6 12.4 11.6');svg.innerHTML=class1Svg({...IDEAL1,...e.p},{bare:true});$('capS').textContent='Class I for composite, buccolingual section.'}
- else{svg.setAttribute('viewBox','-6.4 -1.6 15.2 11.2');svg.innerHTML=class2Svg({...IDEAL2,...e.p},{bare:true});$('capS').textContent='Class II (OM) for composite, mesiodistal section.'}
+ else if(e.c===1){svg.setAttribute('viewBox','-6.2 -1.6 12.4 15.4');svg.innerHTML=class1Svg({...IDEAL1,...e.p},{bare:true});$('capS').textContent='Class I for composite, buccolingual section.'}
+ else{svg.setAttribute('viewBox','-6.4 -1.6 15.2 15.2');svg.innerHTML=class2Svg({...IDEAL2,...e.p},{bare:true});$('capS').textContent='Class II (OM) for composite, mesiodistal section.'}
  const pool=ERR.filter(x=>x.c===e.c&&x.n!==e.n).map(x=>x.n);
  const opts=shuffle([e.n,...shuffle([...new Set(pool)]).slice(0,3)]);
  $('sProg').textContent=`Prep ${sp.n} of 10`;$('sExp').textContent='';$('sNext').hidden=true;
@@ -603,27 +686,28 @@ const DEMO={
  'Buccal finish line (shoulder about 1 mm)|Too narrow':['ven',{s:.55},'About 1 mm shoulder for metal plus porcelain.'],
  'Buccal reduction (2 planes, 1.2–1.5 mm)|Under-reduced':['ven',{d:.7},'1.2–1.5 mm buccal reduction.'],
  'Functional cusp bevel|Absent':['ven',{bev:0},'Bevel the palatal functional cusp.'],
- 'Height, anterior (22 mm)|Too high':['block',{ha:25},'About 22 mm anteriorly.'],
- 'Height, anterior (22 mm)|Too low':['block',{ha:19},'About 22 mm anteriorly.'],
- 'Height, posterior (18 mm)|Too high':['block',{hp:21},'About 18 mm posteriorly.'],
- 'Height, posterior (18 mm)|Too low':['block',{hp:15},'About 18 mm posteriorly.'],
- 'Width, anterior (5 mm)|Too wide':['block',{wa:8,sec:1},'About 5 mm anteriorly.'],
- 'Width, anterior (5 mm)|Too narrow':['block',{wa:2.5,sec:1},'About 5 mm anteriorly.'],
- 'Width, posterior (10 mm)|Too wide':['block',{wp:13,sec:0},'About 10 mm posteriorly.'],
- 'Width, posterior (10 mm)|Too narrow':['block',{wp:7,sec:0},'About 10 mm posteriorly.'],
- 'Centred over the ridge crest|Off-centre':['block',{off:2.25},'Centre the rim over the ridge crest.'],
- 'Wax sealed to the record base|Gaps':['block',{seal:0},'Seal the rim to the base all round.'],
- 'Overall finish|Voids or tool marks':['block',{fin:0},'Fill voids and smooth the wax.'],
+ 'Trial denture base fit|Rocks or loose':['block',{fit:0},'Re-adapt the base so it seats without rocking.'],
+ 'Base reaches full depth of vestibule|Short':['block',{depth:0},'Extend the base to the depth of the sulcus (your pencil outline).'],
+ 'Even thickness of base|Uneven':['block',{even:0},'Adapt the softened base plate evenly, no thin or thick spots.'],
+ 'Proper relief and post dam|Missing or wrong':['block',{relief:0},'Add the post dam at the posterior border and relieve where needed.'],
+ 'Proper finish of base|Rough edges':['block',{bfin:0},'Trim while warm and smooth the borders.'],
+ 'Wax height (22 mm anterior, 18 mm posterior)|Too high':['block',{ha:25},'Measure from the depth of the sulcus: 22 mm anterior, 18 mm posterior.'],
+ 'Wax height (22 mm anterior, 18 mm posterior)|Too low':['block',{ha:19.5},'Measure from the depth of the sulcus: 22 mm anterior, 18 mm posterior.'],
+ 'Wax width (5 mm anterior, 10 mm posterior)|Too wide':['block',{wa:8},'5 mm anterior, 10 mm posterior.'],
+ 'Wax width (5 mm anterior, 10 mm posterior)|Too narrow':['block',{wp:7},'5 mm anterior, 10 mm posterior.'],
+ 'Proper labial inclination of wax|Improper':['block',{inc:-4},'The labial face should flare forward slightly to support the lip.'],
+ 'Even occlusal plane|Uneven':['block',{plane:0},'Flatten on a warm plate, lifting and measuring often.'],
+ 'Proper finishing of wax|Voids or tool marks':['block',{wfin:0},'Fill voids, flame and polish.'],
  'Occlusal outline form (B–L, M–D)|Under extension':[0,null,'Extend to include the full groove pattern involved, including the buccal or palatal pit.']
 };
 
 /* crown and occlusion block: pieced together from general prosthodontic sources, not a BUE sheet */
 SHEET.fmc=[['Occlusal reduction (1.5 mm functional, 1 mm non-functional cusps)',['Proper','Under-reduced','Over-reduced'],1],['Functional cusp bevel (about 45°)',['Present','Absent','Over-beveled'],1],['Axial taper (about 6°, within 4–12°)',['Proper','Over-tapered','Parallel or undercut'],1],['Axial reduction',['Uniform','Under-reduced','Over-reduced'],1],['Finish line (0.5 mm chamfer, continuous)',['Proper','Irregular or broken','Wrong depth'],1],['Finish line position',['Supragingival, even','Uneven'],1],['Line angles',['Rounded','Sharp'],1],['Path of insertion',['Along the long axis','Tilted'],1],['Surface finish',['Smooth','Rough'],1],['Adjacent teeth',['Undamaged','Damaged'],1]];
 SHEET.ven=[['Buccal reduction (2 planes, 1.2–1.5 mm)',['Proper','Single plane','Under-reduced','Over-reduced'],1],['Buccal finish line (shoulder about 1 mm)',['Proper','Too narrow','Irregular'],1],['Proximal wings',['Proper','Absent','Over-extended'],1],['Lingual reduction (0.5 mm chamfer)',['Proper','Under-reduced','Over-reduced'],1],['Occlusal reduction',['Proper','Under-reduced','Over-reduced'],1],['Functional cusp bevel',['Present','Absent'],1],['Axial taper',['Proper','Over-tapered','Parallel or undercut'],1],['Line angles',['Rounded','Sharp'],1],['Finish line position',['Supragingival, even','Uneven'],1],['Adjacent teeth',['Undamaged','Damaged'],1]];
-SHEET.block=[['Height, anterior (22 mm)',['Proper','Too high','Too low'],3],['Height, posterior (18 mm)',['Proper','Too high','Too low'],3],['Width, anterior (5 mm)',['Proper','Too wide','Too narrow'],3],['Width, posterior (10 mm)',['Proper','Too wide','Too narrow'],3],['Centred over the ridge crest',['Proper','Off-centre'],3],['Occlusal plane flat and parallel to the cast base',['Proper','Tilted or uneven'],3],['Labial and buccal contour',['Smooth, flush with record base','Overhanging or irregular'],3],['Wax sealed to the record base',['Sealed','Gaps'],3],['Posterior ends finished and tapered',['Proper','Unfinished'],3],['Overall finish',['Smooth, no voids','Voids or tool marks'],3]];
+SHEET.block=[['Trial denture base fit',['Proper','Rocks or loose'],3],['Base reaches full depth of vestibule',['Proper','Short'],3],['Even thickness of base',['Even','Uneven'],3],['Proper relief and post dam',['Proper','Missing or wrong'],3],['Proper finish of base',['Smooth','Rough edges'],3],['Wax height (22 mm anterior, 18 mm posterior)',['Proper','Too high','Too low'],3],['Wax width (5 mm anterior, 10 mm posterior)',['Proper','Too wide','Too narrow'],3],['Proper labial inclination of wax',['Proper','Improper'],3],['Even occlusal plane',['Even','Uneven'],3],['Proper finishing of wax',['Smooth','Voids or tool marks'],3]];
 Object.assign(KIND,{fmc:'Full metal crown',ven:'Veneered prep',block:'Occlusion block'});
 Object.assign(TEETH,{fmc:['Lower 6','Upper 6','Lower 7','Upper 7'],ven:['Upper 4','Upper 5','Lower 4','Lower 5'],block:['Upper','Lower']});
-const GEN={fmc:1,ven:1,block:1};
+const GEN={fmc:1,ven:1,block:0};
 const maxOf=k=>(SHEET[k]||[]).reduce((a,r)=>a+r[2],0)||10;
 let crownT='fmc';
 let shT='1';
@@ -673,7 +757,7 @@ function renderTracker(){
  $('shHist').innerHTML=L.length?L.slice().reverse().map(e=>`<li>${esc(e.date)} · ${KIND[e.k]||e.k}${e.tooth?' '+esc(e.tooth):''}${e.self!=null?` · self <b>${e.self}/${e.max||10}</b>`:''}${e.ta!=null?` · TA <b>${e.ta}/${e.taMax||10}</b>`:''}${e.faults&&e.faults.length?`<span class="why">${e.faults.map(f=>esc(f.replace('|',': '))).join(' · ')}</span>`:''}${e.note?`<span class="why">“${esc(e.note)}”</span>`:''}<button class="x" data-id="${e.id}" aria-label="Delete">remove</button></li>`).join(''):'<li class="empty" style="list-style:none;margin-left:-20px">Nothing logged yet.</li>';
  $('shHist').querySelectorAll('.x').forEach(b=>b.onclick=()=>{trSet(trGet().filter(e=>String(e.id)!==b.dataset.id));renderTracker()});
 }
-function seeIt(f){const[c,o]=DEMO[f];if(c==='fmc'||c==='ven'){Object.assign(CR[c].st,CR[c].ideal,o);show('crown');setCr(c);scrollTo({top:$('crown').offsetTop-10,behavior:'smooth'});return}if(c==='block'){Object.assign(stB,IDEALB,o);drawB();show('block');scrollTo({top:$('block').offsetTop-10,behavior:'smooth'});return}if(c===1){Object.assign(st1,IDEAL1,o);['w1','d1','a1'].forEach((id,i)=>$(id).value=st1[['w','d','a'][i]]);draw1();syncTog();show('c1')}else{Object.assign(st2,IDEAL2,o);$('d2').value=st2.d;$('g2').value=st2.g;$('c2r').value=st2.c;draw2();syncTog();show('c2')}scrollTo({top:$(c===1?'c1':'c2').offsetTop-10,behavior:'smooth'})}
+function seeIt(f){const[c,o]=DEMO[f];if(c==='fmc'||c==='ven'){Object.assign(CR[c].st,CR[c].ideal,o);show('crown');setCr(c);scrollTo({top:$('crown').offsetTop-10,behavior:'smooth'});return}if(c==='block'){Object.assign(stB,IDEALB,{_arch:1},o);drawB();show('block');scrollTo({top:$('block').offsetTop-10,behavior:'smooth'});return}if(c===1){Object.assign(st1,IDEAL1,o);['w1','d1','a1'].forEach((id,i)=>$(id).value=st1[['w','d','a'][i]]);draw1();syncTog();show('c1')}else{Object.assign(st2,IDEAL2,o);$('d2').value=st2.d;$('g2').value=st2.g;$('c2r').value=st2.c;draw2();syncTog();show('c2')}scrollTo({top:$(c===1?'c1':'c2').offsetTop-10,behavior:'smooth'})}
 $('sheetType').querySelectorAll('button').forEach(b=>b.onclick=()=>{shT=b.dataset.t;$('sheetType').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));logForm()});
 $('trExport').onclick=()=>{const blob=new Blob([JSON.stringify({app:'preplab',v:1,log:trGet()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`preplab-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()};
 $('trImport').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(Array.isArray(d.log)){const ids=new Set(trGet().map(x=>x.id));trSet([...trGet(),...d.log.filter(x=>!ids.has(x.id))]);renderTracker()}}catch(err){alert('That file is not a Prep Lab backup.')}})};
