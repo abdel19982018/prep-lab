@@ -72,7 +72,7 @@ th{font-weight:500;color:var(--mute)}
 .g2{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .g1{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .g0{background:var(--plate);color:var(--mute)}
-.why{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.why{font-size:13px;color:var(--mute);display:block;margin-top:2px}.fix{font-size:13px;color:var(--ink);display:block;margin-top:3px;padding-left:14px;position:relative}.fix::before{content:'→';position:absolute;left:0;color:var(--mute)}
 .reset{background:none;border:0;color:var(--acc);font:500 13px Inter,sans-serif;cursor:pointer;padding:0}
 .note{font-size:13px;color:var(--mute)}
 /* drawing */
@@ -409,7 +409,42 @@ const RUB1=[
  ['Outline',p=>p.curve1?[4,'Excellent','Smooth sweeping curves.']:[2,'Good','Markedly sharp angles in the outline.']],
  ['Margins',p=>p.bevel1?[1,'Unaccepted','Beveled margins. Composite here needs a butt joint.']:[4,'Excellent','Butt joint, 90° to unprepared tooth structure.']]
 ];
-function gradeTable(rub,p){return `<tr><th>Criterion</th><th>Grade</th></tr>`+rub.map(([n,fn])=>{const[g,l,w]=fn(p);return `<tr><td>${esc(n)}<span class="why">${esc(w)}</span></td><td><span class="pill g${g}">${esc(l)}</span></td></tr>`}).join('')}
+/* what to change, shown under any criterion that isn't at its best */
+const ICDq=()=>f2(.25*T1.ICD);
+const FIX={
+ 'Width':p=>p.w<.25?`Widen the cavity to about 1/4 of the intercuspal distance (${ICDq()} mm).`:`Keep the width to about 1/4 of the intercuspal distance (${ICDq()} mm).`,
+ 'Pulpal depth':p=>p.d<1.5?'Deepen the pulpal floor to 1.5–2 mm.':'Aim for 1.5–2 mm. Going deeper only brings you closer to the pulp.',
+ 'Inclination of B and L walls':()=>'Tilt the bur so the buccal and lingual walls converge toward the occlusal surface.',
+ 'Internal line angles':()=>'Round the internal line angles slightly.',
+ 'Occlusal extensions':p=>p.ext1===0?'Carry the outline to the ends of the central, buccal and lingual grooves.':'Keep the outline in the grooves, clear of the marginal ridges and cusps.',
+ 'Outline':()=>'Blend the outline into smooth curves, with no sharp corners.',
+ 'Margins':()=>'Take the bevel off: composite here needs a 90° butt joint.',
+ 'Gingival floor (proximal box)':p=>p.g<.85?'Widen the gingival floor to about 1 mm.':'Keep the gingival floor to about 1 mm wide.',
+ 'Proximal outline (gingival)':p=>p.c<.3?'Extend the box until the contact is broken by about 0.5 mm, the tip of an explorer.':'Break the contact by about 0.5 mm only, the tip of an explorer.',
+ 'Axiopulpal line angle':()=>'Round the axiopulpal line angle.',
+ 'Isthmus':p=>p.iw/T1.ICD<.2?`Widen the isthmus to about 1/4 of the intercuspal distance (${ICDq()} mm).`:`Keep the isthmus to about 1/4 of the intercuspal distance (${ICDq()} mm).`,
+ 'Occlusal reduction, functional (buccal) cusp':p=>p.f<1.4?'Reduce more, to about 1.5 mm clearance over the functional cusp.':'About 1.5 mm is enough over the functional cusp.',
+ 'Occlusal reduction, non-functional (lingual) cusp':p=>p.nf<.85?'Reduce to about 1 mm clearance over the non-functional cusp.':'About 1 mm is enough over the non-functional cusp.',
+ 'Functional cusp bevel':()=>'Add a bevel of about 45° on the outer incline of the functional cusp.',
+ 'Axial taper (total)':p=>p.t>8?'Bring the axial walls closer to parallel: about 6° of total taper.':'Give the axial walls a slight taper: about 6° in total.',
+ 'Finish line':p=>p.c<.4?'Deepen the chamfer to about 0.5 mm.':'A chamfer of about 0.5 mm is enough.',
+ 'Line angles':()=>'Round all the line angles.',
+ 'Buccal reduction':p=>p.d<1.2?'Reduce the buccal surface by 1.2–1.5 mm.':'1.2–1.5 mm of buccal reduction is enough.',
+ 'Buccal planes':()=>'Cut the buccal surface in two planes: the cervical one parallel to the long axis, the occlusal one following the tooth.',
+ 'Buccal finish line':p=>p.s<.9?'Widen the buccal shoulder to about 1 mm.':'A buccal shoulder of about 1 mm is enough.',
+ 'Palatal finish line':p=>p.c<.4?'Deepen the palatal chamfer to about 0.5 mm.':'A palatal chamfer of about 0.5 mm is enough.',
+ 'Occlusal reduction, veneered cusp':p=>p.o<1.5?'Reduce the veneered cusp by 1.5–2 mm.':'1.5–2 mm over the veneered cusp is enough.',
+ 'Functional cusp bevel (palatal)':()=>'Add a bevel on the palatal functional cusp.',
+ 'Trial denture base fit':()=>'Adapt the base to the cast until it seats without rocking.',
+ 'Base reaches full depth of vestibule':()=>'Extend the flange to the depth of the sulcus.',
+ 'Even thickness of base':()=>'Even the base out to about 1.5 mm all over.',
+ 'Proper relief and post dam':p=>p.arch?'Add a post dam along the posterior border.':'Add relief where it is needed.',
+ 'Wax height':p=>{const A=ARCH[p.arch],o=[];if(!within(p.ha,A.ha,1))o.push(`${p.ha<A.ha?'add':'take off'} ${f2(Math.abs(p.ha-A.ha))} mm at the front`);if(!within(p.hp,A.hp,1))o.push(`${p.hp<A.hp?'add':'take off'} ${f2(Math.abs(p.hp-A.hp))} mm at the back`);return o.length?o.join(', ').replace(/^./,c=>c.toUpperCase())+'.':''},
+ 'Wax width':p=>{const o=[];if(!(p.wa>=4&&p.wa<=6))o.push(`${p.wa<4?'widen':'narrow'} the front to about 5 mm`);if(!within(p.wp,10,1))o.push(`${p.wp<10?'widen':'narrow'} the back to about 10 mm`);return o.length?o.join(', ').replace(/^./,c=>c.toUpperCase())+'.':''},
+ 'Proper labial inclination of wax':p=>p.inc<5?'Flare the labial face forward a little more.':'Bring the labial face back so it flares less.',
+ 'Over the ridge crest':p=>`Move the rim ${f2(Math.abs(p.off))} mm ${p.off>0?'outward':'inward'} so it sits over the crest.`
+};
+function gradeTable(rub,p){return `<tr><th>Criterion</th><th>Grade</th></tr>`+rub.map(([n,fn])=>{const[g,l,w]=fn(p),fx=g<4&&FIX[n]?FIX[n](p):'';return `<tr><td>${esc(n)}<span class="why">${esc(w)}</span>${fx?`<span class="fix">${esc(fx)}</span>`:''}</td><td><span class="pill g${g}">${esc(l)}</span></td></tr>`}).join('')}
 function draw1(){
  const id1=SHOW_IDEAL?idealOf(class1Svg(IDEAL1,{bare:true}),'cutl'):'',id1o=SHOW_IDEAL?idealStroke(class1Occ(IDEAL1,{bare:true})):'';
  animate('c1',st1,v=>{$('svg1').innerHTML=class1Svg(v)+id1;$('svg1o').innerHTML=class1Occ(v)+id1o});
