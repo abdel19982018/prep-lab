@@ -245,7 +245,7 @@ footer a{color:var(--ink2)}
 
 <section id="block" hidden>
  <h2>Occlusion block</h2>
- <p class="note">Graded on the BUE practical exam sheet: 10 points, 3 marks each. Top: side view, anterior to the left. Bottom: occlusal view. Schematic, in millimetres. Upper numbers are BUE's; lower heights (18 and 16 mm) are textbook. The app treats values within about 1 mm as proper; your TA may be stricter.</p>
+ <p class="note">Graded on the BUE practical exam sheet: 10 points, 3 marks each. Top: side view, anterior to the left. Bottom: occlusal view. Schematic, in millimetres. The app treats values within about 1 mm as proper; your TA may be stricter.</p>
  <div class="lab">
   <div class="plate"><svg id="svgB1" viewBox="-9 -1 66 44" role="img" aria-label="Occlusion block, side view"></svg><svg id="svgB2" viewBox="-28 -31 56 52" role="img" aria-label="Occlusion block, occlusal view" style="max-width:340px;margin:6px auto 0"></svg><p class="cap" id="capB"></p><p class="legend2 idealLegend"><i></i>Ideal prep. Hover or tap any part of the drawing for its name.</p></div>
   <div><div id="bCtl"></div><table id="gB"></table><p><button class="reset" id="bReset">Reset to the ideal block</button> · <button class="reset idealTog" aria-pressed="true">Ideal overlay: on</button></p></div>
@@ -618,8 +618,8 @@ const RUBV=[
 const SPEC_V=[{t:'r',id:'vD',k:'d',l:'Buccal reduction',min:.6,max:2.2,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'vS',k:'s',l:'Buccal shoulder width',min:.5,max:1.7,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'vC',k:'c',l:'Palatal chamfer',min:.2,max:1.1,step:.05,f:v=>f2(v)+' mm'},{t:'r',id:'vO',k:'o',l:'Occlusal reduction, veneered cusp',min:.8,max:2.8,step:.05,f:v=>f2(v)+' mm'},{t:'g',k:'two',l:'Buccal reduction planes',o:[[1,'Two planes'],[0,'Single plane']]},{t:'g',k:'bev',l:'Palatal functional cusp bevel',o:[[1,'Present'],[0,'Absent']]}];
 
 let crT='fmc';
-const CR={fmc:{st:stF,ideal:IDEALF,spec:SPEC_F,rub:RUBF,svg:fmcSvg,h:'Full metal crown',vb:'-6.6 -1.4 13.2 15.2',note:'Buccolingual cross-section of a lower first molar. Dashed: the tooth before preparation. Schematic, in millimetres. Values are standard textbook targets, not a BUE sheet.'},
- ven:{st:stV,ideal:IDEALV,spec:SPEC_V,rub:RUBV,svg:venSvg,h:'Veneered (metal-ceramic) prep',vb:'-6.6 -1.4 13.2 15.2',note:'Buccolingual cross-section of an upper premolar, veneered on the buccal. Dashed: the tooth before preparation. Schematic, in millimetres. Values are standard textbook targets, not a BUE sheet.'}};
+const CR={fmc:{st:stF,ideal:IDEALF,spec:SPEC_F,rub:RUBF,svg:fmcSvg,h:'Full metal crown',vb:'-6.6 -1.4 13.2 15.2',note:'Buccolingual cross-section of a lower first molar. Dashed: the tooth before preparation. Schematic, in millimetres. General textbook values.'},
+ ven:{st:stV,ideal:IDEALV,spec:SPEC_V,rub:RUBV,svg:venSvg,h:'Veneered (metal-ceramic) prep',vb:'-6.6 -1.4 13.2 15.2',note:'Buccolingual cross-section of an upper premolar, veneered on the buccal. Dashed: the tooth before preparation. Schematic, in millimetres. General textbook values.'}};
 function drawCr(){const c=CR[crT];$('svgCr').setAttribute('viewBox',c.vb);c.svg(c.st,{bare:true});const idc=SHOW_IDEAL?idealOf(c.svg(c.ideal,{bare:true}),'prep'):'';
  animate('cr'+crT,c.st,v=>{$('svgCr').innerHTML=c.svg(v)+idc});syncCtl($('crCtl'),c.spec,c.st);$('gCr').innerHTML=gradeTable(c.rub,c.st);$('capCr').textContent=capOf(c.rub,c.st);
  const w=Math.min(...c.rub.map(r=>r[1](c.st)[0]));stamp($('crown').querySelector('.plate'),w===4,'Ideal')}
@@ -698,13 +698,13 @@ const RUBB=[
  ['Even thickness of base',p=>p.even?G(1,'Even','About 1.5 mm all over.'):G(0,'Uneven','Thick and thin areas.')],
  ['Proper relief and post dam',p=>p.relief?G(1,'Proper',p.arch?'Post dam at the posterior border.':'Relief where needed.'):G(0,'Missing',p.arch?'No post dam at the posterior border.':'Relief missing.')],
  ['Proper finish of base',p=>p.bfin?G(1,'Smooth','Smooth, rounded borders.'):G(0,'Rough edges','Trim and smooth the borders.')],
- ['Wax height',p=>{const A=ARCH[p.arch],okA=within(p.ha,A.ha,1),okP=within(p.hp,A.hp,1),nA=within(p.ha,A.ha,1.6),nP=within(p.hp,A.hp,1.6);return[tri(okA&&okP,nA&&nP),okA&&okP?'Proper':'Off',`${f2(p.ha)} anterior, ${f2(p.hp)} posterior. Target ${A.ha} and ${A.hp} mm${p.arch?'':' (lower values from the textbook)'}.`]}],
+ ['Wax height',p=>{const A=ARCH[p.arch],okA=within(p.ha,A.ha,1),okP=within(p.hp,A.hp,1),nA=within(p.ha,A.ha,1.6),nP=within(p.hp,A.hp,1.6);return[tri(okA&&okP,nA&&nP),okA&&okP?'Proper':'Off',`${f2(p.ha)} anterior, ${f2(p.hp)} posterior. Target ${A.ha} and ${A.hp} mm.`]}],
  ['Wax width',p=>{const okA=p.wa>=4&&p.wa<=6,okP=within(p.wp,10,1),nA=p.wa>=3.5&&p.wa<=6.5,nP=within(p.wp,10,1.6);return[tri(okA&&okP,nA&&nP),okA&&okP?'Proper':'Off',`${f2(p.wa)} anterior, ${f2(p.wp)} posterior. Target 5 and 10 mm.`]}],
- ['Proper labial inclination of wax',p=>[tri(p.inc>=5&&p.inc<=15,p.inc>=2&&p.inc<=19),p.inc>=5&&p.inc<=15?'Proper':p.inc<5?'Too upright':'Flares too much',`The labial face should flare forward slightly to support the lip. The app takes about 5–15° as proper; your TA judges this by eye.`]],
+ ['Proper labial inclination of wax',p=>[tri(p.inc>=5&&p.inc<=15,p.inc>=2&&p.inc<=19),p.inc>=5&&p.inc<=15?'Proper':p.inc<5?'Too upright':'Flares too much',`The labial face should flare forward slightly to support the lip. About 5–15° counts as proper.`]],
  ['Even occlusal plane',p=>p.plane?G(1,'Even','Flat on a warm plate.'):G(0,'Uneven','Flatten it on a warm plate or glass slab.')],
  ['Proper finishing of wax',p=>p.wfin?G(1,'Smooth','Flamed and polished.'):G(0,'Voids or tool marks','Fill voids, flame and polish.')]
 ];
-const RUBBX=['Over the ridge crest (not on the mark sheet)',p=>Math.abs(p.off)<=.6?G(1,'Proper','Over the crest at the back, slightly in front of it at the front.'):G(0,'Off the crest',`${f2(Math.abs(p.off))} mm ${p.off>0?'inside':'outside'} the crest.`,3)];
+const RUBBX=['Over the ridge crest',p=>Math.abs(p.off)<=.6?G(1,'Proper','Over the crest at the back, slightly in front of it at the front.'):G(0,'Off the crest',`${f2(Math.abs(p.off))} mm ${p.off>0?'inside':'outside'} the crest.`,3)];
 const SPEC_B=[{t:'g',k:'arch',l:'Block',o:[[1,'Upper'],[0,'Lower']]},{t:'r',id:'bHa',k:'ha',l:'Wax height, anterior',min:14,max:27,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bHp',k:'hp',l:'Wax height, posterior',min:12,max:23,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bWa',k:'wa',l:'Wax width, anterior',min:2,max:9,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bWp',k:'wp',l:'Wax width, posterior',min:6,max:14,step:.5,f:v=>f2(v)+' mm'},{t:'r',id:'bInc',k:'inc',l:'Labial inclination',min:-8,max:28,step:1,f:v=>v>0?`flares ${v}°`:v<0?`leans back ${-v}°`:'vertical'},{t:'r',id:'bOff',k:'off',l:'Rim off the crest',min:-3,max:3,step:.25,f:v=>v===0?'on the crest':`${f2(Math.abs(v))} mm ${v>0?'inside':'outside'}`},
  {t:'g',k:'fit',l:'Base fit',o:[[1,'Fits'],[0,'Rocks']]},{t:'g',k:'depth',l:'Base flange',o:[[1,'Full depth'],[0,'Short']]},{t:'g',k:'even',l:'Base thickness',o:[[1,'Even'],[0,'Uneven']]},{t:'g',k:'relief',l:'Relief and post dam',o:[[1,'Present'],[0,'Missing']]},{t:'g',k:'bfin',l:'Base finish',o:[[1,'Smooth'],[0,'Rough']]},{t:'g',k:'plane',l:'Occlusal plane',o:[[1,'Even'],[0,'Uneven']]},{t:'g',k:'wfin',l:'Wax finish',o:[[1,'Smooth'],[0,'Voids']]}];
 function drawB(){
@@ -831,7 +831,7 @@ function sheetKey(){return shT==='crown'?crownT:shT}
 function logForm(){
  const f=$('logForm'),k=sheetKey(),rows=SHEET[k],mx=maxOf(k);
  f.innerHTML=`${shT==='crown'?`<div class="seg" id="crownSeg"><button data-c="fmc" aria-pressed="${crownT==='fmc'}">Full metal crown</button><button data-c="ven" aria-pressed="${crownT==='ven'}">Veneered prep</button></div>`:''}
- ${GEN[k]?`<p class="note">General ${k==='block'?'prosthodontic':'fixed prosthodontic'} criteria, pieced together from textbook sources because BUE's own sheet isn't available. Check them against your TA.</p>`:''}
+ ${GEN[k]?`<p class="note">General criteria, not a BUE sheet.</p>`:''}
  <div class="row"><label>Tooth<select id="shTooth">${TEETH[k].map(t=>`<option>${t}</option>`).join('')}</select></label><label>Date<input type="date" id="shDate" value="${new Date().toISOString().slice(0,10)}"></label></div>
  <div class="crit">${rows.map(([n,o,m],i)=>`<span>${esc(n)}</span><select data-i="${i}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select><span class="m">/${m}</span>`).join('')}</div>
  <p class="note">Self-assessment: <b id="shTotal">${mx}</b> / ${mx}</p>
@@ -861,7 +861,7 @@ function renderTracker(){
  $('trMist').innerHTML=top.length?top.map(([f,n])=>{const[c,v]=f.split('|'),d=DEMO[f];return `<div class="mist"><b>${esc(c)}: ${esc(v)}</b> <span class="note">× ${n}</span>${d?`<span class="why">${esc(d[2])}</span>${d[0]?`<button class="see" data-f="${esc(f)}">See it in the lab</button>`:''}`:''}</div>`}).join(''):'<p class="empty">Log a few preps with the mark sheet and your repeat mistakes show up here.</p>';
  $('trMist').querySelectorAll('.see').forEach(b=>b.onclick=()=>seeIt(b.dataset.f));
  // requirements
- $('trReq').innerHTML=REQ.map(([lab,k,tooth,need])=>{const done=L.filter(e=>String(e.k)===String(k)&&e.tooth===tooth).length,pct=Math.min(100,done/need*100);return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${lab} · ${tooth}</span><span class="note">${Math.min(done,need)} / ${need}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`}).join('')+'<p class="note">Operative semester one requirements, from the lab manual. Crown and occlusion blocks are logged and tracked for mistakes, but the manual has no requirement counts for them.</p>';
+ $('trReq').innerHTML=REQ.map(([lab,k,tooth,need])=>{const done=L.filter(e=>String(e.k)===String(k)&&e.tooth===tooth).length,pct=Math.min(100,done/need*100);return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${lab} · ${tooth}</span><span class="note">${Math.min(done,need)} / ${need}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`}).join('')+'<p class="note">Operative semester one requirements. Crown and occlusion blocks are logged and tracked for mistakes, but the manual has no requirement counts for them.</p>';
  // trend
  const pts=L.filter(e=>e.self!=null||e.ta!=null);
  if(pts.length<2){$('trTrend').innerHTML='<p class="empty">Your marks appear here as a line once you\'ve logged two preps.</p>'}
