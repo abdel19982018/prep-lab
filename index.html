@@ -180,10 +180,9 @@ footer a{color:var(--ink2)}
 <header>
  <a class="brand" href="#"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16 Q14 6 24 8 Q29 12 32 9 Q35 12 40 8 Q50 6 52 16 Q56 30 50 38 L46 58 Q44 62 41 58 L36 42 Q32 38 28 42 L23 58 Q20 62 18 58 L14 38 Q8 30 12 16Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26 14 L26 24 Q32 27 38 24 L38 14" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>Prep Lab</a>
  <nav role="tablist">
-  <button role="tab" aria-selected="true" data-tab="c1">Class I</button>
-  <button role="tab" aria-selected="false" data-tab="c2">Class II</button>
-  <button role="tab" aria-selected="false" data-tab="crown">Crown</button>
-  <button role="tab" aria-selected="false" data-tab="block">Occlusion block</button>
+  <button role="tab" aria-selected="true" data-tab="c1">Operative</button>
+  <button role="tab" aria-selected="false" data-tab="crown">Crowns</button>
+  <button role="tab" aria-selected="false" data-tab="block">Occlusion blocks</button>
   <button role="tab" aria-selected="false" data-tab="spot">Spot the error</button>
   <button role="tab" aria-selected="false" data-tab="sheet">Tracker</button>
   <button role="tab" aria-selected="false" data-tab="about">About</button>
@@ -192,12 +191,13 @@ footer a{color:var(--ink2)}
 
 <div class="hero">
  <div><figure class="hero-fig" aria-hidden="true"><svg id="heroSvg" viewBox="-6 -2.2 13.5 12.2"></svg></figure><h1>Preclinical preps, <em>graded as you go.</em></h1></div>
- <div><p class="lede">Move the sliders and watch the prep change. Cavities and occlusion blocks are graded live against BUE's own sheets, crowns against standard textbook values, so you see exactly what turns a good prep into a fault.</p>
+ <div><p class="lede">Move the sliders and the prep and its grade change with them. Cavities and occlusion blocks use BUE's own sheets; crowns use standard textbook values.</p>
  <p class="by">By Abdelrahman Khaled · Faculty of Dentistry, BUE</p></div>
 </div>
 
 <section id="c1">
  <h2>Class I for composite</h2>
+ <div class="seg opsSeg"><button data-o="c1" aria-pressed="true">Class I</button><button data-o="c2" aria-pressed="false">Class II</button></div>
  <p class="note">Buccolingual cross-section through the central fossa of a lower first molar. Schematic, drawn to scale in millimetres.</p>
  <div class="lab">
   <div class="plate"><p class="vlab">Cross-section</p><svg id="svg1" viewBox="-6.2 -1.6 12.4 15.4" role="img" aria-label="Class I cavity cross-section"></svg><p class="vlab">Occlusal view</p><svg id="svg1o" class="occv" viewBox="-7 -6.6 14 13.6" role="img" aria-label="Class I cavity, occlusal view"></svg><p class="cap" id="cap1"></p><p class="legend2 idealLegend"><i></i>Ideal prep. Hover or tap any part of the drawing for its name.</p></div>
@@ -217,6 +217,7 @@ footer a{color:var(--ink2)}
 
 <section id="c2" hidden>
  <h2>Class II (OM) for composite</h2>
+ <div class="seg opsSeg"><button data-o="c1" aria-pressed="false">Class I</button><button data-o="c2" aria-pressed="true">Class II</button></div>
  <p class="note">Mesiodistal cross-section through the central groove of a lower first molar, with the second premolar mesial to it. Schematic, drawn to scale in millimetres.</p>
  <div class="lab">
   <div class="plate"><p class="vlab">Cross-section</p><svg id="svg2" viewBox="-6.4 -1.6 15.2 15.2" role="img" aria-label="Class II cavity cross-section"></svg><p class="vlab">Occlusal view</p><svg id="svg2o" class="occv" viewBox="-6.6 -6.6 15.4 13.6" role="img" aria-label="Class II cavity, occlusal view"></svg><p class="cap" id="cap2"></p><p class="legend2 idealLegend"><i></i>Ideal prep. Hover or tap any part of the drawing for its name.</p></div>
@@ -245,7 +246,7 @@ footer a{color:var(--ink2)}
 
 <section id="block" hidden>
  <h2>Occlusion block</h2>
- <p class="note">Graded on the BUE practical exam sheet: 10 points, 3 marks each. Top: side view, anterior to the left. Bottom: occlusal view. Schematic, in millimetres. The app treats values within about 1 mm as proper; your TA may be stricter.</p>
+ <p class="note">Graded on the BUE practical exam sheet: 10 points, 3 marks each. Top: side view, anterior to the left. Bottom: occlusal view. Schematic, in millimetres. Values within about 1 mm count as proper.</p>
  <div class="lab">
   <div class="plate"><svg id="svgB1" viewBox="-9 -1 66 44" role="img" aria-label="Occlusion block, side view"></svg><svg id="svgB2" viewBox="-28 -31 56 52" role="img" aria-label="Occlusion block, occlusal view" style="max-width:340px;margin:6px auto 0"></svg><p class="cap" id="capB"></p><p class="legend2 idealLegend"><i></i>Ideal prep. Hover or tap any part of the drawing for its name.</p></div>
   <div><div id="bCtl"></div><table id="gB"></table><p><button class="reset" id="bReset">Reset to the ideal block</button> · <button class="reset idealTog" aria-pressed="true">Ideal overlay: on</button></p></div>
@@ -286,16 +287,16 @@ footer a{color:var(--ink2)}
 
 <section id="about" class="about" hidden>
  <h2>About Prep Lab</h2>
- <p>The rubric for a cavity prep is a table of numbers: 1/4 intercuspal distance, 1.5–2 mm depth, a 1 mm gingival floor. Prep Lab turns that table into something you can see. Change one dimension and the drawing and the grade change with it.</p>
+ <p>The rubric for a cavity prep is a table of numbers: 1/4 intercuspal distance, 1.5–2 mm depth, a 1 mm gingival floor. Prep Lab draws it. Change one dimension and the drawing and the grade change with it.</p>
  <p>I built it as a second-year dental student, because preclinical preps were where I wanted more practice and more feedback than a lab session gives. The tracker grew out of that: log each prep with the lab manual's own mark sheet, and it shows which mistakes you keep repeating.</p>
  <h3>Sources</h3>
- <p>Criteria and mark sheets follow the Conservative Dentistry Pre-clinical I lab manual (Restorative Dentistry Department, Faculty of Dentistry, BUE, 2026–2027): the guidelines for Class I and Class II cavity preparation for composite. Where the manual doesn't grade a value, Prep Lab says so instead of guessing. Drawings are schematic. Always follow your TA and your own lab manual.</p>
+ <p>Criteria and mark sheets follow the Conservative Dentistry Pre-clinical I lab manual (Restorative Dentistry Department, Faculty of Dentistry, BUE, 2026–2027): the guidelines for Class I and Class II cavity preparation for composite. Drawings are schematic. Always follow your TA and your own lab manual.</p>
  <p>The occlusion block sheet is BUE's own Year 2 practical exam sheet (10 points, 3 marks each). The crown sheets (full metal crown, veneered prep) are not from a BUE document: they are pieced together from standard fixed prosthodontic teaching values, for example 1.5 mm functional and 1 mm non-functional cusp clearance, a 0.5 mm chamfer and about 6° taper. Check them against your own TA's sheet.</p>
  <h3>Also by me</h3>
- <p><a href="https://abdel19982018.github.io/dental-comparison-assignment/">Tooth Atlas</a>: every permanent tooth in 3D, incisors to molars, with occlusion and a timed spotter.</p>
+ <p><a href="https://abdel19982018.github.io/dental-comparison-assignment/">Tooth Atlas</a>: every permanent and primary tooth in 3D, with occlusion and a timed spotter.</p>
 </section>
 
-<footer>Prep Lab · Abdelrahman Khaled · Operative criteria from the BUE Conservative Dentistry lab manual and the occlusion block from the BUE practical exam sheet, 2026–2027; crown criteria from general sources. Schematic drawings for revision, not a substitute for your TA's assessment.</footer>
+<footer>Prep Lab · Abdelrahman Khaled · Operative criteria from the BUE Conservative Dentistry lab manual and the occlusion block from the BUE practical exam sheet, 2026–2027; crown criteria from general sources. Schematic drawings; your TA's mark is the one that counts.</footer>
 </div>
 
 <script>
@@ -713,7 +714,7 @@ function drawB(){
  animate('bl',stB,v=>{let sv=sideView(v);if(ib)sv=sv.replace('</g>',ib+'</g>');$('svgB1').innerHTML=sv;$('svgB2').innerHTML=occlView(v)});syncCtl($('bCtl'),SPEC_B,stB);
  const rows=[...RUBB,RUBBX];$('gB').innerHTML=gradeTable(rows,stB);
  const est=RUBB.reduce((a,r)=>{const g=r[1](stB)[0];return a+(g===4?3:g===3?2:0)},0);
- $('capB').textContent=`Estimated mark: ${est} / 30 on the BUE sheet. The app's estimate, not your TA's.`;stamp($('block').querySelector('.plate'),est===30,'30 / 30');
+ $('capB').textContent=`Estimated mark: ${est} / 30 on the BUE sheet.`;stamp($('block').querySelector('.plate'),est===30,'30 / 30');
 }
 buildCtl($('bCtl'),SPEC_B,stB,drawB);
 $('bReset').onclick=()=>{const a=stB.arch;Object.assign(stB,IDEALB,{arch:a,_arch:a,ha:ARCH[a].ha,hp:ARCH[a].hp});drawB()};
@@ -861,7 +862,7 @@ function renderTracker(){
  $('trMist').innerHTML=top.length?top.map(([f,n])=>{const[c,v]=f.split('|'),d=DEMO[f];return `<div class="mist"><b>${esc(c)}: ${esc(v)}</b> <span class="note">× ${n}</span>${d?`<span class="why">${esc(d[2])}</span>${d[0]?`<button class="see" data-f="${esc(f)}">See it in the lab</button>`:''}`:''}</div>`}).join(''):'<p class="empty">Log a few preps with the mark sheet and your repeat mistakes show up here.</p>';
  $('trMist').querySelectorAll('.see').forEach(b=>b.onclick=()=>seeIt(b.dataset.f));
  // requirements
- $('trReq').innerHTML=REQ.map(([lab,k,tooth,need])=>{const done=L.filter(e=>String(e.k)===String(k)&&e.tooth===tooth).length,pct=Math.min(100,done/need*100);return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${lab} · ${tooth}</span><span class="note">${Math.min(done,need)} / ${need}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`}).join('')+'<p class="note">Operative semester one requirements. Crown and occlusion blocks are logged and tracked for mistakes, but the manual has no requirement counts for them.</p>';
+ $('trReq').innerHTML=REQ.map(([lab,k,tooth,need])=>{const done=L.filter(e=>String(e.k)===String(k)&&e.tooth===tooth).length,pct=Math.min(100,done/need*100);return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${lab} · ${tooth}</span><span class="note">${Math.min(done,need)} / ${need}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`}).join('')+'<p class="note">Operative semester one requirements. Crowns and occlusion blocks have no required counts.</p>';
  // trend
  const pts=L.filter(e=>e.self!=null||e.ta!=null);
  if(pts.length<2){$('trTrend').innerHTML='<p class="empty">Your marks appear here as a line once you\'ve logged two preps.</p>'}
@@ -881,9 +882,12 @@ $('trImport').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(
 
 /* ---------- tabs ---------- */
 const TABS=['c1','c2','crown','block','spot','sheet','about'];
-function show(name){TABS.forEach(t=>$(t).hidden=t!==name);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name));
+let OPS='c1',spotCounted=false;
+function show(name){if(name==='c1'||name==='c2')OPS=name;const nk=name==='c2'?'c1':name;TABS.forEach(t=>$(t).hidden=t!==name);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===nk));
+ if(name==='spot'&&!spotCounted){spotCounted=true;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'prep-lab-spot-the-error',title:'Prep Lab: Spot the error',event:true})}catch(e){}}
  if(name==='spot'&&!sp.cur)spotNext();try{history.replaceState(null,'','#'+name)}catch(e){}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab==='c1'?OPS:b.dataset.tab));
+document.querySelectorAll('.opsSeg button').forEach(b=>b.onclick=()=>{show(b.dataset.o);const f=document.querySelector(`#${b.dataset.o} .opsSeg button[data-o="${b.dataset.o}"]`);f&&f.focus({preventScroll:true})});
 $('heroSvg').innerHTML=class1Svg({...IDEAL1,d:1.8},{bare:true}).replace(/<text[^>]*>[^<]*<\/text>/g,'')+`<text class="lbl2" x="3.2" y="-1.2">Class I, sectioned</text><path class="dim" d="M3.1 -1.05 Q1.6 -.6 .8 .6"/>`;
 syncIdeal();draw1();draw2();setCr('fmc');drawB();logForm();renderTracker();
 /* ---------- typed measurements + grade zones on every slider ---------- */
