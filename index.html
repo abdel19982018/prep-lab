@@ -340,8 +340,8 @@ const CONT=new Set(['w','d','a','iw','g','c','f','nf','t','o','s','ha','hp','wa'
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ANIM={};
 function animate(key,target,render){let a=ANIM[key];if(!a)a=ANIM[key]={cur:{...target}};
- cancelAnimationFrame(a.raf);const from={...a.cur},t0=performance.now(),D=REDUCE?0:260;
- const step=now=>{let k=D?Math.min(1,(now-t0)/D):1;k=1-Math.pow(1-k,3);
+ cancelAnimationFrame(a.raf);const from={...a.cur},D=REDUCE?0:260;let t0=null;
+ const step=now=>{if(t0===null)t0=now;let k=D?Math.max(0,Math.min(1,(now-t0)/D)):1;k=1-Math.pow(1-k,3);
   for(const x in target){const tv=target[x],fv=from[x];a.cur[x]=(CONT.has(x)&&typeof tv==='number'&&typeof fv==='number')?fv+(tv-fv)*k:tv}
   render(a.cur);if(k<1)a.raf=requestAnimationFrame(step)};
  a.raf=requestAnimationFrame(step)}
